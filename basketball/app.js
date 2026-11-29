@@ -329,8 +329,10 @@ function renderMatch(app, route) {
     ensurePrediction(m);
     blocks = [scoreboard(m), typeof extPanel === "function" ? extPanel(m, "basketball") : null, typeof kitPanel === "function" ? kitPanel("basketball", m) : null, typeof bxBanter === "function" ? bxBanter(m) : null, ...bxPreviewBlocks(m), predSection(m), bxInplay(m), cardsBlock(m), injuryBlock(m) || bxInjEmpty(m), bxStars(m), typeof bsSubsBlock === "function" ? bsSubsBlock(m) : null, bxStory(m), bxCoaches(m), bxVenueBlock(m), movementBlock(m), formBlock(m), bxLineups(m), rosterBlock(m), typeof wnblLadderBlock === "function" ? wnblLadderBlock(m) : null, newsBlock(m), linksBlock(m)];
   } else if (live) {
+    ensureRebuilt(m);
     blocks = [scoreboard(m), typeof extPanel === "function" ? extPanel(m, "basketball") : null, typeof kitPanel === "function" ? kitPanel("basketball", m) : null, typeof bxBanter === "function" ? bxBanter(m) : null, momentBlock(m), bxInplay(m), liveQuarterBlock(m), recapBlock(m), teamStatsBlock(m), boxBlock(m), playsBlock(m), bxStars(m), typeof bsSubsBlock === "function" ? bsSubsBlock(m) : null, cardsBlock(m), injuryBlock(m) || bxInjEmpty(m), bxStory(m), bxCoaches(m), bxVenueBlock(m), ...bxPreviewBlocks(m), savedPredBlock(m), linksBlock(m)];
   } else {
+    ensureRebuilt(m);
     blocks = [scoreboard(m), typeof extPanel === "function" ? extPanel(m, "basketball") : null, typeof kitPanel === "function" ? kitPanel("basketball", m) : null, typeof bxBanter === "function" ? bxBanter(m) : null, fullRecapBlock(m), recapBlock(m), teamStatsBlock(m), boxBlock(m), playsBlock(m), bxStars(m), typeof bsSubsBlock === "function" ? bsSubsBlock(m) : null, bxInplay(m), cardsBlock(m), bxStory(m), bxCoaches(m), bxVenueBlock(m), ...bxPreviewBlocks(m), savedPredBlock(m), linksBlock(m)];
   }
   wrap.append(...blocks.filter(Boolean), langToggle());
@@ -398,6 +400,13 @@ function teamCol(t, tag) {
 
 /* ---------- 賽前 ---------- */
 
+/* 開賽後這台裝置沒有賽前預測：只用開賽前就有的資料重算一份（標明重建、不存檔、不對帳） */
+function ensureRebuilt(m) {
+  if (!m.league || loadPrediction(m.id)) return;
+  if (state.pred && state.pred.id === m.id) return;
+  const r = buildPrediction(m);
+  state.pred = r ? { ...r, rebuilt: true } : null;
+}
 function ensurePrediction(m) {
   if (state.pred && state.pred.id === m.id) return;
   state.pred = buildPrediction(m);
@@ -665,8 +674,16 @@ function playText(p) {
 }
 
 function savedPredBlock(m) {
-  const p = loadPrediction(m.id);
+  const saved = loadPrediction(m.id);
+  const p = saved || (state.pred?.rebuilt && state.pred.id === m.id ? state.pred : null);
   if (!p) return null;
+  if (!saved) {
+    const H = m.home.name, A = m.away.name;
+    return h("details", { class: "fold panel", id: "savedpred", "data-k": "savedpred", open: true }, h("summary", null, ui("賽前預測（開賽後用賽前資料重建）")),
+      h("p", null, ui(`模型：${p.mu >= 0 ? H : A} 贏 ${trimNum(Math.abs(p.mu))}、總分 ${trimNum(p.muT)}、${H} 勝率 ${pct(p.pHome)}。`)),
+      h("ul", null, (p.reasons || []).map((r) => h("li", null, ui(r)))),
+      h("p", { class: "warn" }, ui("這台裝置在開賽前沒有存到預測。這份是開賽後只用開賽前的資料重算的，不是開賽前存檔，不列入對帳。")));
+  }
   const H = m.home.name;
   const A = m.away.name;
   return h("details", { class: "fold panel", id: "savedpred", "data-k": "savedpred" }, h("summary", null, ui(p.cloud ? "賽前預測（☁️ 雲端開賽前存下的）" : "賽前預測（這台裝置存下的）")),

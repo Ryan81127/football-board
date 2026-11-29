@@ -540,7 +540,7 @@ async function loadWnblPack(league = "wnbl") {
   const data = await res.json();
   const games = data.games || [];
   const tally = new Map();
-  for (const g of games) {
+  for (const g of [...(data.history || []), ...games]) {
     if (g.hs == null || g.as == null) continue;
     for (const [id, pf, pa, home] of [[g.home, g.hs, g.as, true], [g.away, g.as, g.hs, false]]) {
       if (!tally.has(id)) tally.set(id, []);
@@ -570,6 +570,12 @@ async function loadWnblPack(league = "wnbl") {
   if (league === "fiba") fibaPack = pack; else wnblPack = pack;
   return pack;
 }
+/* FIBA：各隊在資格賽的總得失分（官方積分表），比快照裡零散的歷史比賽完整 */
+function fibaSeason(pack, code) {
+  const ov = pack.data?.teams?.[code]?.season;
+  if (!ov || !ov.gp) return null;
+  return { avgPoints: Math.round(ov.pf / ov.gp * 10) / 10, avgPointsAgainst: Math.round(ov.pa / ov.gp * 10) / 10, src: ov.src || "" };
+}
 async function loadWnblMatch(id, league = "wnbl") {
   const pack = await loadWnblPack(league);
   const g = pack.games.find((row) => String(row.id) === String(id));
@@ -582,12 +588,13 @@ async function loadWnblMatch(id, league = "wnbl") {
     const w = log.filter((x) => x.result === "W").length;
     if (log.length) card[side].record = `${w}-${log.length - w}`;
   }
+  for (const side of ["home", "away"]) { const ov = pack.data.teams?.[card[side].id]?.season; if (ov?.record) card[side].record = ov.record; }
   const h2h = homeLog.filter((row) => row.oppId === card.away.id);
   const hw = h2h.filter((row) => row.result === "W").length;
   const rank = (code) => pack.ladder.findIndex((x) => x.id === code) + 1;
   const model = finishModel(card, {
     box: { home: [], away: [] },
-    season: { home: seasonFromLog(homeLog), away: seasonFromLog(awayLog) },
+    season: { home: fibaSeason(pack, card.home.id) || seasonFromLog(homeLog), away: fibaSeason(pack, card.away.id) || seasonFromLog(awayLog) },
     form: [
       { id: card.home.id, games: homeLog.slice(-5).reverse() },
       { id: card.away.id, games: awayLog.slice(-5).reverse() }
@@ -599,6 +606,7 @@ async function loadWnblMatch(id, league = "wnbl") {
   });
   if (league === "wnbl") model.wnblRank = { home: rank(card.home.id), away: rank(card.away.id) };
   else model.fibaNote = g.note || "";
+  model.neutral = !!g.neutral;
   model.round = g.round;
   return model;
 }
