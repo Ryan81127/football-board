@@ -1060,3 +1060,15 @@ body.has-rail #app { padding-left: 64px; }
 .ai-out{margin-top:8px;padding:8px 10px;border-left:3px solid #8ab4ff;background:rgba(138,180,255,.07);border-radius:6px}
 .ai-out.bad{border-left-color:#ff7b7b;background:rgba(255,123,123,.07)}
 @media (max-width:560px){.sport-switch{flex-wrap:wrap}}
+
+/* 主播快卡 */
+.anchor-card h2 { margin-bottom: 4px; }
+.anchor-list { list-style: none; padding: 0; margin: 6px 0; }
+.anchor-li { padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,.12); line-height: 1.6; font-size: 1.08em; }
+.anchor-say { font-weight: 600; }
+.anchor-copy { margin-left: 6px; padding: 2px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: inherit; font-size: .85em; }
+.anchor-copy.all { margin-top: 8px; padding: 6px 16px; font-weight: 700; }
+.anchor-fields { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.anchor-in { padding: 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); color: inherit; font-size: 1em; }
+.anchor-live { margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.15); }
+.ca-tag.ask { background: rgba(167,139,250,.18); color: #c4b5fd; }

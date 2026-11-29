@@ -327,22 +327,22 @@ function renderMatch(app, route) {
   let blocks;
   if (pre) {
     ensurePrediction(m);
-    blocks = [scoreboard(m), typeof extPanel === "function" ? extPanel(m, "basketball") : null, typeof kitPanel === "function" ? kitPanel("basketball", m) : null, typeof bxBanter === "function" ? bxBanter(m) : null, ...bxPreviewBlocks(m), predSection(m), bxInplay(m), cardsBlock(m), injuryBlock(m) || bxInjEmpty(m), bxStars(m), typeof bsSubsBlock === "function" ? bsSubsBlock(m) : null, bxStory(m), bxCoaches(m), bxVenueBlock(m), movementBlock(m), formBlock(m), bxLineups(m), rosterBlock(m), typeof wnblLadderBlock === "function" ? wnblLadderBlock(m) : null, newsBlock(m), linksBlock(m)];
+    blocks = [scoreboard(m), typeof anchorCard === "function" ? anchorCard(m) : null, typeof extPanel === "function" ? extPanel(m, "basketball") : null, typeof kitPanel === "function" ? kitPanel("basketball", m) : null, typeof bxBanter === "function" ? bxBanter(m) : null, ...bxPreviewBlocks(m), predSection(m), bxInplay(m), cardsBlock(m), injuryBlock(m) || bxInjEmpty(m), bxStars(m), typeof bsSubsBlock === "function" ? bsSubsBlock(m) : null, bxStory(m), bxCoaches(m), bxVenueBlock(m), movementBlock(m), formBlock(m), bxLineups(m), rosterBlock(m), typeof wnblLadderBlock === "function" ? wnblLadderBlock(m) : null, newsBlock(m), linksBlock(m)];
   } else if (live) {
     ensureRebuilt(m);
-    blocks = [scoreboard(m), typeof extPanel === "function" ? extPanel(m, "basketball") : null, typeof kitPanel === "function" ? kitPanel("basketball", m) : null, typeof bxBanter === "function" ? bxBanter(m) : null, momentBlock(m), bxInplay(m), liveQuarterBlock(m), recapBlock(m), teamStatsBlock(m), boxBlock(m), playsBlock(m), bxStars(m), typeof bsSubsBlock === "function" ? bsSubsBlock(m) : null, cardsBlock(m), injuryBlock(m) || bxInjEmpty(m), bxStory(m), bxCoaches(m), bxVenueBlock(m), ...bxPreviewBlocks(m), savedPredBlock(m), linksBlock(m)];
+    blocks = [scoreboard(m), typeof anchorCard === "function" ? anchorCard(m) : null, typeof extPanel === "function" ? extPanel(m, "basketball") : null, typeof kitPanel === "function" ? kitPanel("basketball", m) : null, typeof bxBanter === "function" ? bxBanter(m) : null, momentBlock(m), bxInplay(m), liveQuarterBlock(m), recapBlock(m), teamStatsBlock(m), boxBlock(m), playsBlock(m), bxStars(m), typeof bsSubsBlock === "function" ? bsSubsBlock(m) : null, cardsBlock(m), injuryBlock(m) || bxInjEmpty(m), bxStory(m), bxCoaches(m), bxVenueBlock(m), ...bxPreviewBlocks(m), savedPredBlock(m), linksBlock(m)];
   } else {
     ensureRebuilt(m);
-    blocks = [scoreboard(m), typeof extPanel === "function" ? extPanel(m, "basketball") : null, typeof kitPanel === "function" ? kitPanel("basketball", m) : null, typeof bxBanter === "function" ? bxBanter(m) : null, fullRecapBlock(m), recapBlock(m), teamStatsBlock(m), boxBlock(m), playsBlock(m), bxStars(m), typeof bsSubsBlock === "function" ? bsSubsBlock(m) : null, bxInplay(m), cardsBlock(m), bxStory(m), bxCoaches(m), bxVenueBlock(m), ...bxPreviewBlocks(m), savedPredBlock(m), linksBlock(m)];
+    blocks = [scoreboard(m), typeof anchorCard === "function" ? anchorCard(m) : null, typeof extPanel === "function" ? extPanel(m, "basketball") : null, typeof kitPanel === "function" ? kitPanel("basketball", m) : null, typeof bxBanter === "function" ? bxBanter(m) : null, fullRecapBlock(m), recapBlock(m), teamStatsBlock(m), boxBlock(m), playsBlock(m), bxStars(m), typeof bsSubsBlock === "function" ? bsSubsBlock(m) : null, bxInplay(m), cardsBlock(m), bxStory(m), bxCoaches(m), bxVenueBlock(m), ...bxPreviewBlocks(m), savedPredBlock(m), linksBlock(m)];
   }
   wrap.append(...blocks.filter(Boolean), langToggle());
   app.append(wrap, footer());
   if (typeof sideRail === "function") {
     const rail = pre
-      ? [["kit", "今日球衣"], ["banter", "押韻"], ["preview", "整場前瞻"], ["preview-home", "主隊前瞻"], ["preview-away", "客隊前瞻"], ["pred", "盤口預測"], ["inplay", "滾球"], ["cards", "知識卡"], ["inj", "傷兵"], ["stars", "球星"], ["subs", "輪換"], ["history", "兩隊故事"], ["coaches", "教練"], ["venue", "體育館"], ["moves", "盤口走勢"], ["form", "近況"], ["lineups", "陣容"], ["roster", "名單"], ["ladder", "排名"], ["news", "新聞"], ["links", "外部資訊"]]
+      ? [["anchor", "主播快卡"], ["kit", "今日球衣"], ["banter", "押韻"], ["preview", "整場前瞻"], ["preview-home", "主隊前瞻"], ["preview-away", "客隊前瞻"], ["pred", "盤口預測"], ["inplay", "滾球"], ["cards", "知識卡"], ["inj", "傷兵"], ["stars", "球星"], ["subs", "輪換"], ["history", "兩隊故事"], ["coaches", "教練"], ["venue", "體育館"], ["moves", "盤口走勢"], ["form", "近況"], ["lineups", "陣容"], ["roster", "名單"], ["ladder", "排名"], ["news", "新聞"], ["links", "外部資訊"]]
       : live
-        ? [["kit", "今日球衣"], ["banter", "押韻"], ["moments", "即時話術"], ["inplay", "滾球"], ["qlive", "本節數據"], ["recap", "節次覆盤"], ["tstats", "數據"], ["box", "球員"], ["plays", "逐球"], ["stars", "球星"], ["subs", "輪換"], ["cards", "知識卡"], ["inj", "傷兵"], ["history", "兩隊故事"], ["coaches", "教練"], ["venue", "體育館"], ["preview", "整場前瞻"], ["preview-home", "主隊前瞻"], ["preview-away", "客隊前瞻"], ["savedpred", "賽前預測"], ["links", "外部資訊"]]
-        : [["full", "全場覆盤"], ["banter", "押韻"], ["recap", "節次覆盤"], ["tstats", "數據"], ["box", "球員"], ["plays", "逐球"], ["stars", "球星"], ["subs", "輪換"], ["inplay", "滾球"], ["cards", "知識卡"], ["history", "兩隊故事"], ["coaches", "教練"], ["venue", "體育館"], ["preview", "整場前瞻"], ["preview-home", "主隊前瞻"], ["preview-away", "客隊前瞻"], ["savedpred", "賽前預測"], ["links", "外部資訊"]];
+        ? [["anchor", "主播快卡"], ["kit", "今日球衣"], ["banter", "押韻"], ["moments", "即時話術"], ["inplay", "滾球"], ["qlive", "本節數據"], ["recap", "節次覆盤"], ["tstats", "數據"], ["box", "球員"], ["plays", "逐球"], ["stars", "球星"], ["subs", "輪換"], ["cards", "知識卡"], ["inj", "傷兵"], ["history", "兩隊故事"], ["coaches", "教練"], ["venue", "體育館"], ["preview", "整場前瞻"], ["preview-home", "主隊前瞻"], ["preview-away", "客隊前瞻"], ["savedpred", "賽前預測"], ["links", "外部資訊"]]
+        : [["anchor", "主播快卡"], ["full", "全場覆盤"], ["banter", "押韻"], ["recap", "節次覆盤"], ["tstats", "數據"], ["box", "球員"], ["plays", "逐球"], ["stars", "球星"], ["subs", "輪換"], ["inplay", "滾球"], ["cards", "知識卡"], ["history", "兩隊故事"], ["coaches", "教練"], ["venue", "體育館"], ["preview", "整場前瞻"], ["preview-home", "主隊前瞻"], ["preview-away", "客隊前瞻"], ["savedpred", "賽前預測"], ["links", "外部資訊"]];
     sideRail(rail);
   }
   app.dataset.view = "match";
@@ -459,12 +459,12 @@ function predSection(m) {
   if (m.league) sec.append(h("p", { class: "faint" }, ui(`模型：這個聯賽沒有公開盤口與 BPI，分差與總分只用本季得失分、近況和主場優勢計算（標準差 ${SIG_MARGIN} 分／${SIG_TOTAL} 分）。僅供參考，不構成投注建議。`)));
   else sec.append(h("p", { class: "faint" }, ui(`模型：分差 = 市場 60% + 本季／近況數據 25% + ESPN BPI 15%（標準差 ${SIG_MARGIN} 分）；總分 = 市場 70% + 數據 30%（標準差 ${SIG_TOTAL} 分）。僅供參考，不構成投注建議。`)));
   const lines = m.odds ? [
-    `今晚 ${A} 作客 ${H}，盤口 ${H} ${fmtHandicap(p.line)}、大小分 ${trimNum(p.total)}。`,
+    `${anWhen(m)} ${A} 作客 ${H}，盤口 ${H} ${fmtHandicap(p.line)}、大小分 ${trimNum(p.total)}。`,
     `我的模型看 ${fav} 贏 ${trimNum(Math.abs(p.mu))} 分左右，總分落在 ${Math.round(p.muT)} 附近。`,
-    p.value[0] ? `如果要找價值，${p.value[0].label} 是模型覺得市場低估的選項。` : "盤口開得很準，今晚看球比看盤有趣。",
+    p.value[0] ? `如果要找價值，${p.value[0].label} 是模型覺得市場低估的選項。` : `盤口開得很準，${anWhen(m)}看球比看盤有趣。`,
     "你們押哪一邊？留言說，賽後我們一起對答案！"
   ] : [
-    `今晚 ${A} 作客 ${H}。這場沒有公開盤口。`,
+    `${anWhen(m)} ${A}${m.neutral ? " 對上 " : " 作客 "}${H}。這場沒有公開盤口。`,
     `以目前數據來看，模型看 ${fav} 贏 ${trimNum(Math.abs(p.mu))} 分左右，總分落在 ${Math.round(p.muT)} 附近。`,
     "這只是得失分模型，不是投注建議。你們看哪一邊？留言說，賽後一起對答案！"
   ];

@@ -88,7 +88,7 @@ function staticCards(model) {
     const city = CITY_FACTS[Number(t.id)] || [];
     city.forEach((fact, i) => out.push({ id: `city-${t.id}-${i}`, topic: "city", title: `${TEAM_CITY[Number(t.id)] || ""}冷知識`, fact, sources: [{ name: "維基百科", url: wikiUrl(TEAM_CITY[Number(t.id)] || t.rawName) }], checked: "", say: `來點${TEAM_CITY[Number(t.id)]}的冷知識：${fact}`, humor: { light: `下次去${TEAM_CITY[Number(t.id)]}，記得幫我打卡。`, spicy: `${t.name}今晚要是輸球，我就只記得這個冷知識了。` }, ask: `有去過${TEAM_CITY[Number(t.id)]}的朋友嗎？留言分享！`, when: i ? ["cold", "half"] : ["timeout", "cold"], status: "update", note: "城市常識，播前可複核" }));
   }
-  if (model.venue) out.push({ id: `venue-${model.id}`, topic: "city", title: `今晚球場：${model.venue}`, fact: `今晚比賽在 ${model.venue}${model.city ? "（" + model.city + "）" : ""} 進行${model.attendance ? "，現場觀眾 " + model.attendance.toLocaleString() + " 人" : ""}。`, sources: [{ name: model.sourceName || "ESPN", url: model.sourceUrl || `https://www.espn.com/nba/game/_/gameId/${model.id}` }], checked: today, say: `今晚的戰場在 ${model.venue}，主場球迷的聲音會不會影響比賽，我們等等看！`, humor: { light: "主場的地板，連彈跳都比較有利（大概）。", spicy: "客隊今晚要對抗的不只是對手，還有一萬多個人的噓聲。" }, ask: nba ? "你最想去哪一座 NBA 球館看現場？" : "今晚這座球場會不會幫上主隊？", when: ["open"], status: "verified" });
+  if (model.venue) out.push({ id: `venue-${model.id}`, topic: "city", title: `${anWhen(model)}球場：${model.venue}`, fact: `${anWhen(model)}比賽在 ${model.venue}${model.city ? "（" + model.city + "）" : ""} 進行${model.attendance ? "，現場觀眾 " + model.attendance.toLocaleString() + " 人" : ""}。`, sources: [{ name: model.sourceName || "ESPN", url: model.sourceUrl || `https://www.espn.com/nba/game/_/gameId/${model.id}` }], checked: today, say: model.neutral ? `${anWhen(model)}的戰場在 ${model.venue}，這是中立場地，兩隊都沒有主場可以靠，誰先適應場地誰就佔上風！` : `${anWhen(model)}的戰場在 ${model.venue}，主場球迷的聲音會不會影響比賽，我們等等看！`, humor: model.neutral ? { light: "中立場地：兩隊都是客人，只有籃框是主人。", spicy: "沒有主場可以怪，打不好只能怪自己。" } : { light: "主場的地板，連彈跳都比較有利（大概）。", spicy: "客隊要對抗的不只是對手，還有一整座球館的噓聲。" }, ask: nba ? "你最想去哪一座 NBA 球館看現場？" : model.neutral ? "中立場地，你覺得哪一隊比較吃香？" : "這座球場會不會幫上主隊？", when: ["open"], status: "verified" });
   return out;
 }
 
@@ -163,7 +163,7 @@ function interactionLines(model) {
   const H = model.home.name;
   const A = model.away.name;
   return [
-    `今晚 ${H} 還是 ${A}？主隊扣 1、客隊扣 2！`,
+    `${anWhen(model)} ${H} 還是 ${A}？主隊扣 1、客隊扣 2！`,
     ...EXTRA_ASKS
   ].slice(0, 10);
 }
