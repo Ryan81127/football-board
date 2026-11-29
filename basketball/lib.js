@@ -313,6 +313,7 @@ function readInjuries(data, home, away) {
       out[side].push({
         name: playerZh(i.athlete?.displayName || ""),
         en: i.athlete?.displayName || "",
+        jersey: i.athlete?.jersey || "",
         status: i.status || "",
         statusZh: INJ_ZH[i.status] || i.status || "",
         part: [d.side === "Left" ? "左" : d.side === "Right" ? "右" : "", BODY_ZH[d.type] || d.type || ""].join(""),

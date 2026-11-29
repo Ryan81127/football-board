@@ -495,7 +495,7 @@ function injuryBlock(m) {
   return h("section", { class: "panel", id: "inj" }, h("h2", null, ui("傷兵名單（ESPN 即時）")),
     ...["away", "home"].map((side) => m.injuries[side].length ? h("div", null,
       h("h3", null, ui(m[side].name)),
-      predTable(["球員", "狀態", "部位", "預計回歸"], m.injuries[side].map((i) => ({ cls: /Out/i.test(i.status) ? "neg" : "", cells: [i.name, i.statusZh, i.part || "–", i.ret ? i.ret.slice(5).replace("-", "/") : "–"] })))) : null));
+      predTable(["球員", "狀態", "部位", "預計回歸"], m.injuries[side].map((i) => ({ cls: /Out/i.test(i.status) ? "neg" : "", cells: [typeof nameText === "function" ? nameText(i.en, i.jersey || bxJersey(m, side, i.en), i.name) : i.name, i.statusZh, i.part || "–", i.ret ? i.ret.slice(5).replace("-", "/") : "–"] })))) : null));
 }
 
 function formBlock(m) {
@@ -673,6 +673,13 @@ function playText(p) {
   return p.text;
 }
 
+/* 從今日名單（陣容／數據）找背號 */
+function bxJersey(m, side, en) {
+  if (!en) return "";
+  const pools = [m.box?.[side], m.players?.[side], m.lineups?.[side], m.roster?.[side]].filter(Array.isArray);
+  for (const list of pools) { const p = list.find((x) => x.en === en || x.name === en); if (p?.jersey) return p.jersey; }
+  return "";
+}
 function savedPredBlock(m) {
   const saved = loadPrediction(m.id);
   const p = saved || (state.pred?.rebuilt && state.pred.id === m.id ? state.pred : null);

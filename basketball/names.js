@@ -192,6 +192,15 @@ async function bbWikidata(en) {
   return bbPair(tw, cn);
 }
 
+/* 純文字版：背號＋中文（英文），查不到中文譯名的標音譯；口播與表格共用 */
+function nameText(en, jersey, fallback) {
+  const raw = String(en || "").trim();
+  if (!raw) return fallback || "";
+  const info = bbInfo(raw);
+  const zh = info.zh || fallback || raw;
+  const num = String(jersey || "").trim();
+  return `${num ? num + " 號 " : ""}${zh}${info.source === "phon" ? "（音譯）" : ""}${raw !== zh ? `（${raw}）` : ""}`;
+}
 function nameHead(en, jersey, ja) {
   const info = bbInfo(en, ja);
   const num = String(jersey || "").trim();

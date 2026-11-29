@@ -195,7 +195,7 @@ function buildPrediction(model) {
   if (bpi != null) reasons.push(`ESPN BPI 給 ${H} 勝率 ${pct(model.predictor.home)}，換算約 ${signed(bpi)} 分。`);
   for (const [side, imp] of [["home", hi], ["away", ai]]) {
     const stars = imp.out.filter((x) => x.star);
-    if (stars.length) reasons.push(`${model[side].name} 主力 ${stars.map((x) => x.name).join("、")} ${stars.map((x) => x.statusZh).join("／")}，數據模型扣 ${trimNum(imp.pts)} 分。`);
+    if (stars.length) reasons.push(`${model[side].name} 主力 ${stars.map((x) => (typeof nameText === "function" ? nameText(x.en, x.jersey, x.name) : x.name)).join("、")} ${stars.map((x) => x.statusZh).join("／")}，數據模型扣 ${trimNum(imp.pts)} 分。`);
     else if (imp.out.length >= 2) reasons.push(`${model[side].name} 有 ${imp.out.length} 人缺陣或不太可能出賽，輪換變薄。`);
   }
   const hs = model.standings?.home;

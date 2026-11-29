@@ -110,7 +110,7 @@ function autoCards(model) {
     }
     const imp = (model.injuries[side] || []).filter((i) => /Out|Doubtful|Questionable|Day/i.test(i.status));
     if (imp.length) {
-      out.push({ id: `inj-${t.id}`, topic: "team", title: `${t.name} 傷兵名單`, fact: imp.slice(0, 4).map((i) => `${i.name}（${i.statusZh}${i.part ? "，" + i.part : ""}${i.ret ? "，預計 " + i.ret.slice(5).replace("-", "/") + " 回歸" : ""}）`).join("、") + "。", sources: src, checked: today, say: `${t.name}今晚的傷兵：${imp.slice(0, 3).map((i) => `${i.name}${i.statusZh}`).join("、")}。輪換會怎麼調整，是今晚的看點。`, humor: { light: "醫護室比更衣室還熱鬧。", spicy: "傷兵名單長到可以組一隊打全明星賽了。" }, ask: "傷兵影響有多大？覺得會影響勝負的扣 1！", when: ["open", "half"], status: imp.some((i) => /Questionable|Day/i.test(i.status)) ? "update" : "verified", note: "出賽狀態賽前一小時可能變動" });
+      out.push({ id: `inj-${t.id}`, topic: "team", title: `${t.name} 傷兵名單`, fact: imp.slice(0, 4).map((i) => `${typeof nameText === "function" ? nameText(i.en, i.jersey, i.name) : i.name}（${i.statusZh}${i.part ? "，" + i.part : ""}${i.ret ? "，預計 " + i.ret.slice(5).replace("-", "/") + " 回歸" : ""}）`).join("、") + "。", sources: src, checked: today, say: `${t.name}的傷兵：${imp.slice(0, 3).map((i) => `${typeof nameText === "function" ? nameText(i.en, i.jersey, i.name) : i.name}${i.statusZh}`).join("、")}。輪換會怎麼調整，是今晚的看點。`, humor: { light: "醫護室比更衣室還熱鬧。", spicy: "傷兵名單長到可以組一隊打全明星賽了。" }, ask: "傷兵影響有多大？覺得會影響勝負的扣 1！", when: ["open", "half"], status: imp.some((i) => /Questionable|Day/i.test(i.status)) ? "update" : "verified", note: "出賽狀態賽前一小時可能變動" });
     }
     for (const l of model.leaders[side] || []) {
       if (!l.name) continue;

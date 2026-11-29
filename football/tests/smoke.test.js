@@ -34,7 +34,7 @@ global.fetch = async (url) => {
 const files = [...fs.readFileSync(path.join(dir, "index.html"), "utf8").matchAll(/src="([a-z0-9]+\.js)/g)].map((m) => m[1]).filter((f) => f !== "app.js");
 const appSrc = fs.readFileSync(path.join(dir, "app.js"), "utf8").replace(/\nboot\(\);?\s*$/, "\n");
 const src = files.map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n") + "\n" + appSrc + `
-;globalThis.__t = { state, v2Render, situationStrip, v2Sit, v2Store, loadV2, simWrite, simKey, v2Ctx, stCache, mvSched, motivation, cmFacts, marketPanel, m2RankAfter, m2Grade, aiRewrite, aiBlock, ensureDeepH2H, h2hSummary, h2hBlock, liveCard, stickyBar, bcLines, bcNodeCard, bcNodes, bcScene, timeline, onPitchTable, recapBlock, subsBlock };`;
+;globalThis.__t = { state, v2Render, situationStrip, v2Sit, v2Store, loadV2, simWrite, simKey, v2Ctx, stCache, mvSched, motivation, cmFacts, marketPanel, m2RankAfter, m2Grade, aiRewrite, aiBlock, ensureDeepH2H, h2hSummary, h2hBlock, liveCard, stickyBar, bcLines, bcNodeCard, bcNodes, bcScene, timeline, onPitchTable, recapBlock, subsBlock, fbAnchorCard, fbAnchorFill, absLabel };`;
 (0, eval)(src);
 const { state, v2Render, situationStrip, v2Sit, v2Store, loadV2, simWrite, simKey, v2Ctx, stCache, m2RankAfter, m2Grade, aiRewrite, aiBlock, cmFacts, motivation, ensureDeepH2H, h2hSummary, h2hBlock } = globalThis.__t;
 
@@ -56,6 +56,23 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   ok("同組另一場自動識別、即時積分榜：烏拉圭 2:0 時暫居第二");
   assert.ok(sit.nextGoal.some((g) => g.scorer === "KOR" && g.changes.some((c) => c.id === "URU" && c.drops)));
   ok("下一球：韓國進球會讓烏拉圭掉出晉級區");
+  {
+    const T = globalThis.__t;
+    const app = document.getElementById("app");
+    app.replaceChildren();
+    const card = T.fbAnchorCard(model);
+    const sec = document.createElement("section"); sec.id = "injuries"; sec.className = "block";
+    sec.innerHTML = '<h2>傷兵／缺陣名單</h2><div class="script lead"><p class="say">南韓確定缺陣：7 號 孫興慜（Son Heung-min）（傷停）。</p></div>';
+    app.append(card, sec);
+    T.fbAnchorFill();
+    assert.ok(card.textContent.includes("主播快卡"));
+    assert.ok(card.textContent.includes("第 70 分鐘") || card.textContent.includes("70"), "現在就能說要有比賽分鐘");
+    assert.ok(card.querySelector("#anchor-collected").textContent.includes("7 號 孫興慜"), "要收進各區口播重點");
+    const lab = T.absLabel({ en: "Son Heung-min", jersey: "7", name: "Son Heung-min" });
+    assert.ok(/^7 號 /.test(lab) && lab.includes("（Son Heung-min）") && !/^7 號 Son/.test(lab), "缺陣球員要有背號、中文、英文：" + lab);
+    app.replaceChildren();
+  }
+  ok("主播快卡：現在就能說＋收集各區口播重點；缺陣球員顯示背號＋中文（英文）");
   {
     const T = globalThis.__t;
     const goalModel = { ...model, minute: { phase: "live", state: "in", period: 2, base: 72, label: "72'" }, home: { ...model.home, score: "1" }, away: { ...model.away, score: "1" },
