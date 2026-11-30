@@ -8,6 +8,7 @@ const SNAP_LEAGUES = {
   "uae.1": { slug: "uae.1", prefix: "uae", file: "data/uae.json", name: "UAE Pro League", zh: "阿聯酋超", country: "United Arab Emirates" },
   "kor.1": { slug: "kor.1", prefix: "kor", file: "data/kor.json", name: "K League 1", zh: "韓K聯", country: "South Korea" },
   "idn.1": { slug: "idn.1", prefix: "idn", file: "data/idn.json", name: "BRI Super League", zh: "印尼超", country: "Indonesia" },
+  "idn.2": { slug: "idn.2", prefix: "id2", file: "data/id2.json", name: "Pegadaian Championship", zh: "印尼甲", country: "Indonesia" },
   "jpn.w.1": { slug: "jpn.w.1", prefix: "wel", file: "data/wel.json", name: "WE League", zh: "日女職", country: "Japan" }
 };
 const UAE_SLUG = "uae.1";

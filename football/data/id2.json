@@ -1,0 +1,155 @@
+{
+ "source": "印尼甲（Pegadaian Championship）賽程：Murianews、Sumut Pos、Kompas、Antara 交叉確認；ESPN 沒有收錄",
+ "fetched": "2026-11-30 15:40 台北",
+ "season": "2026/27 Pegadaian Championship（印尼甲）A 組",
+ "partial": true,
+ "note": "ESPN 沒有收錄印尼甲，只放已查證的場次；棉蘭只收到第 7 輪的賽果，伯斯古杜斯近況不完整，積分榜顯示資料不足。",
+ "teams": {
+  "PSK": {
+   "en": "Persiku Kudus",
+   "zh": "伯斯古杜斯",
+   "venue": "Stadion Maguwoharjo（暫借，斯雷曼）",
+   "logo": ""
+  },
+  "PSM": {
+   "en": "PSMS Medan",
+   "zh": "棉蘭",
+   "venue": "Stadion Utama Sumatera Utara",
+   "logo": ""
+  },
+  "SSU": {
+   "en": "Sumsel United FC",
+   "zh": "南蘇聯",
+   "venue": "",
+   "logo": ""
+  },
+  "ADH": {
+   "en": "Adhyaksa FC Bekasi",
+   "zh": "勿加泗阿迪亞克薩",
+   "venue": "",
+   "logo": ""
+  },
+  "PKD": {
+   "en": "Persikad Depok",
+   "zh": "德波",
+   "venue": "",
+   "logo": ""
+  },
+  "PSP": {
+   "en": "PSPS Pekanbaru",
+   "zh": "北干巴魯",
+   "venue": "",
+   "logo": ""
+  },
+  "SPD": {
+   "en": "Semen Padang FC",
+   "zh": "巴東水泥",
+   "venue": "",
+   "logo": ""
+  },
+  "PIS": {
+   "en": "PSIS Semarang",
+   "zh": "三寶壟",
+   "venue": "",
+   "logo": ""
+  }
+ },
+ "games": [
+  {
+   "id": "id2260913SSUPSM",
+   "week": 1,
+   "date": "2026-09-13T12:00Z",
+   "home": "SSU",
+   "away": "PSM",
+   "hs": 2,
+   "as": 2,
+   "venue": "",
+   "stage": "",
+   "events": []
+  },
+  {
+   "id": "id2260920PSMPSK",
+   "week": 2,
+   "date": "2026-09-20T08:30Z",
+   "home": "PSM",
+   "away": "PSK",
+   "hs": 6,
+   "as": 0,
+   "venue": "Stadion Utama Sumatera Utara",
+   "stage": "第 2 輪（首回合）",
+   "events": []
+  },
+  {
+   "id": "id2260927ADHPSM",
+   "week": 3,
+   "date": "2026-09-27T12:00Z",
+   "home": "ADH",
+   "away": "PSM",
+   "hs": 0,
+   "as": 1,
+   "venue": "",
+   "stage": "",
+   "events": []
+  },
+  {
+   "id": "id2261003PSMPKD",
+   "week": 4,
+   "date": "2026-10-03T08:30Z",
+   "home": "PSM",
+   "away": "PKD",
+   "hs": 4,
+   "as": 0,
+   "venue": "",
+   "stage": "",
+   "events": []
+  },
+  {
+   "id": "id2261011PSPPSM",
+   "week": 5,
+   "date": "2026-10-11T08:30Z",
+   "home": "PSP",
+   "away": "PSM",
+   "hs": 2,
+   "as": 1,
+   "venue": "",
+   "stage": "",
+   "events": []
+  },
+  {
+   "id": "id2261017SPDPSM",
+   "week": 6,
+   "date": "2026-10-17T08:30Z",
+   "home": "SPD",
+   "away": "PSM",
+   "hs": 1,
+   "as": 1,
+   "venue": "",
+   "stage": "",
+   "events": []
+  },
+  {
+   "id": "id2261025PSMPIS",
+   "week": 7,
+   "date": "2026-10-25T12:00Z",
+   "home": "PSM",
+   "away": "PIS",
+   "hs": 2,
+   "as": 1,
+   "venue": "",
+   "stage": "",
+   "events": []
+  },
+  {
+   "id": "id2261130PSKPSM",
+   "week": 11,
+   "date": "2026-11-30T08:30Z",
+   "home": "PSK",
+   "away": "PSM",
+   "hs": null,
+   "as": null,
+   "venue": "Stadion Maguwoharjo, Sleman",
+   "stage": "第 11 輪（次回合）・西區 A 組",
+   "events": []
+  }
+ ]
+}
