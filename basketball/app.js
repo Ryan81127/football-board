@@ -330,10 +330,10 @@ function renderMatch(app, route) {
     blocks = [scoreboard(m), typeof anchorCard === "function" ? anchorCard(m) : null, typeof extPanel === "function" ? extPanel(m, "basketball") : null, typeof kitPanel === "function" ? kitPanel("basketball", m) : null, typeof bxBanter === "function" ? bxBanter(m) : null, ...bxPreviewBlocks(m), predSection(m), bxInplay(m), cardsBlock(m), injuryBlock(m) || bxInjEmpty(m), bxStars(m), typeof bsSubsBlock === "function" ? bsSubsBlock(m) : null, bxStory(m), bxCoaches(m), bxVenueBlock(m), movementBlock(m), formBlock(m), bxLineups(m), rosterBlock(m), typeof wnblLadderBlock === "function" ? wnblLadderBlock(m) : null, newsBlock(m), linksBlock(m)];
   } else if (live) {
     ensureRebuilt(m);
-    blocks = [scoreboard(m), typeof anchorCard === "function" ? anchorCard(m) : null, typeof extPanel === "function" ? extPanel(m, "basketball") : null, typeof kitPanel === "function" ? kitPanel("basketball", m) : null, typeof bxBanter === "function" ? bxBanter(m) : null, momentBlock(m), bxInplay(m), liveQuarterBlock(m), recapBlock(m), teamStatsBlock(m), boxBlock(m), playsBlock(m), bxStars(m), typeof bsSubsBlock === "function" ? bsSubsBlock(m) : null, cardsBlock(m), injuryBlock(m) || bxInjEmpty(m), bxStory(m), bxCoaches(m), bxVenueBlock(m), ...bxPreviewBlocks(m), savedPredBlock(m), linksBlock(m)];
+    blocks = [scoreboard(m), typeof anchorCard === "function" ? anchorCard(m) : null, typeof extPanel === "function" ? extPanel(m, "basketball") : null, typeof kitPanel === "function" ? kitPanel("basketball", m) : null, typeof bxBanter === "function" ? bxBanter(m) : null, momentBlock(m), bxInplay(m), predLiveSection(m), liveQuarterBlock(m), recapBlock(m), teamStatsBlock(m), boxBlock(m), playsBlock(m), bxStars(m), typeof bsSubsBlock === "function" ? bsSubsBlock(m) : null, cardsBlock(m), injuryBlock(m) || bxInjEmpty(m), bxStory(m), bxCoaches(m), bxVenueBlock(m), ...bxPreviewBlocks(m), savedPredBlock(m), linksBlock(m)];
   } else {
     ensureRebuilt(m);
-    blocks = [scoreboard(m), typeof anchorCard === "function" ? anchorCard(m) : null, typeof extPanel === "function" ? extPanel(m, "basketball") : null, typeof kitPanel === "function" ? kitPanel("basketball", m) : null, typeof bxBanter === "function" ? bxBanter(m) : null, fullRecapBlock(m), recapBlock(m), teamStatsBlock(m), boxBlock(m), playsBlock(m), bxStars(m), typeof bsSubsBlock === "function" ? bsSubsBlock(m) : null, bxInplay(m), cardsBlock(m), bxStory(m), bxCoaches(m), bxVenueBlock(m), ...bxPreviewBlocks(m), savedPredBlock(m), linksBlock(m)];
+    blocks = [scoreboard(m), typeof anchorCard === "function" ? anchorCard(m) : null, typeof extPanel === "function" ? extPanel(m, "basketball") : null, typeof kitPanel === "function" ? kitPanel("basketball", m) : null, typeof bxBanter === "function" ? bxBanter(m) : null, fullRecapBlock(m), predLiveSection(m), recapBlock(m), teamStatsBlock(m), boxBlock(m), playsBlock(m), bxStars(m), typeof bsSubsBlock === "function" ? bsSubsBlock(m) : null, bxInplay(m), cardsBlock(m), bxStory(m), bxCoaches(m), bxVenueBlock(m), ...bxPreviewBlocks(m), savedPredBlock(m), linksBlock(m)];
   }
   wrap.append(...blocks.filter(Boolean), langToggle());
   app.append(wrap, footer());
@@ -341,8 +341,8 @@ function renderMatch(app, route) {
     const rail = pre
       ? [["anchor", "主播快卡"], ["kit", "今日球衣"], ["banter", "押韻"], ["preview", "整場前瞻"], ["preview-home", "主隊前瞻"], ["preview-away", "客隊前瞻"], ["pred", "盤口預測"], ["inplay", "滾球"], ["cards", "知識卡"], ["inj", "傷兵"], ["stars", "球星"], ["subs", "輪換"], ["history", "兩隊故事"], ["coaches", "教練"], ["venue", "體育館"], ["moves", "盤口走勢"], ["form", "近況"], ["lineups", "陣容"], ["roster", "名單"], ["ladder", "排名"], ["news", "新聞"], ["links", "外部資訊"]]
       : live
-        ? [["anchor", "主播快卡"], ["kit", "今日球衣"], ["banter", "押韻"], ["moments", "即時話術"], ["inplay", "滾球"], ["qlive", "本節數據"], ["recap", "節次覆盤"], ["tstats", "數據"], ["box", "球員"], ["plays", "逐球"], ["stars", "球星"], ["subs", "輪換"], ["cards", "知識卡"], ["inj", "傷兵"], ["history", "兩隊故事"], ["coaches", "教練"], ["venue", "體育館"], ["preview", "整場前瞻"], ["preview-home", "主隊前瞻"], ["preview-away", "客隊前瞻"], ["savedpred", "賽前預測"], ["links", "外部資訊"]]
-        : [["anchor", "主播快卡"], ["full", "全場覆盤"], ["banter", "押韻"], ["recap", "節次覆盤"], ["tstats", "數據"], ["box", "球員"], ["plays", "逐球"], ["stars", "球星"], ["subs", "輪換"], ["inplay", "滾球"], ["cards", "知識卡"], ["history", "兩隊故事"], ["coaches", "教練"], ["venue", "體育館"], ["preview", "整場前瞻"], ["preview-home", "主隊前瞻"], ["preview-away", "客隊前瞻"], ["savedpred", "賽前預測"], ["links", "外部資訊"]];
+        ? [["anchor", "主播快卡"], ["kit", "今日球衣"], ["banter", "押韻"], ["moments", "即時話術"], ["inplay", "滾球"], ["pred", "盤口預測"], ["qlive", "本節數據"], ["recap", "節次覆盤"], ["tstats", "數據"], ["box", "球員"], ["plays", "逐球"], ["stars", "球星"], ["subs", "輪換"], ["cards", "知識卡"], ["inj", "傷兵"], ["history", "兩隊故事"], ["coaches", "教練"], ["venue", "體育館"], ["preview", "整場前瞻"], ["preview-home", "主隊前瞻"], ["preview-away", "客隊前瞻"], ["savedpred", "賽前預測"], ["links", "外部資訊"]]
+        : [["anchor", "主播快卡"], ["full", "全場覆盤"], ["pred", "盤口預測"], ["banter", "押韻"], ["recap", "節次覆盤"], ["tstats", "數據"], ["box", "球員"], ["plays", "逐球"], ["stars", "球星"], ["subs", "輪換"], ["inplay", "滾球"], ["cards", "知識卡"], ["history", "兩隊故事"], ["coaches", "教練"], ["venue", "體育館"], ["preview", "整場前瞻"], ["preview-home", "主隊前瞻"], ["preview-away", "客隊前瞻"], ["savedpred", "賽前預測"], ["links", "外部資訊"]];
     sideRail(rail);
   }
   app.dataset.view = "match";
@@ -393,8 +393,8 @@ function teamCol(t, tag) {
   const color = safeColor(t.color);
   if (color) col.style.borderTop = `3px solid ${color}`;
   col.append(h("span", { class: "tag" }, ui(tag)), logoNode(t.logo, t.abbr), h("div", { class: "name" }, ui(t.name)),
-    t.record ? h("div", { class: "faint rec" }, ui(t.record)) : null,
-    t.split ? h("div", { class: "faint rec" }, ui(`${tag === "主" ? "主場" : "客場"} ${t.split}`)) : null);
+    t.record ? h("div", { class: "faint rec" }, ui(t.record)) : "",
+    t.split ? h("div", { class: "faint rec" }, ui(`${tag === "主" ? "主場" : "客場"} ${t.split}`)) : "");
   return col;
 }
 
@@ -413,6 +413,32 @@ function ensurePrediction(m) {
   if (state.pred) savePrediction(m, state.pred);
 }
 
+/* 開賽後的盤口預測：只用開賽前的資料（本季得失分、近況、賽前盤口），跟目前比分對照 */
+function predLiveSection(m) {
+  const saved = loadPrediction(m.id);
+  let full = state.pred && state.pred.id === m.id && Array.isArray(state.pred.picks) ? state.pred : null;
+  if (!full) { const r = buildPrediction(m); full = r ? { ...r, rebuilt: !saved } : null; }
+  const keep = state.pred;
+  state.pred = full;
+  let sec;
+  try { sec = predSection(m); } finally { state.pred = keep; }
+  const notes = [];
+  if (saved && Number.isFinite(saved.mu)) notes.push(`賽前存檔（${saved.at ? new Date(saved.at).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Taipei" }) : "開賽前"}）：${saved.mu >= 0 ? m.home.name : m.away.name} 贏 ${trimNum(Math.abs(saved.mu))}、總分 ${trimNum(saved.muT)}。對帳以這份為準。`);
+  else notes.push("這台裝置開賽前沒有存到預測：下面是開賽後只用賽前資料重算的，不列入對帳。");
+  const hs = Number(m.home.score);
+  const as = Number(m.away.score);
+  if (full && m.home.score !== "" && m.away.score !== "" && Number.isFinite(hs) && Number.isFinite(as)) {
+    const d = hs - as;
+    const lead = d === 0 ? "目前平手" : `目前 ${d > 0 ? m.home.name : m.away.name} 領先 ${Math.abs(d)} 分`;
+    const fav = full.mu >= 0 ? m.home.name : m.away.name;
+    notes.push(`${lead}；賽前模型看好 ${fav}（${trimNum(Math.abs(full.mu))} 分）${(d > 0) === (full.mu > 0) || d === 0 ? "，走勢大致符合" : "，目前跟賽前預期相反"}。`);
+  } else if (m.status?.phase !== "pre" && m.league) {
+    notes.push("這個聯賽的來源沒有即時比分；在「主播快卡」輸入比分，就能看現場跟賽前預測的對照。");
+  }
+  const head = sec.querySelector("h2");
+  if (head) head.after(h("div", { class: "warn" }, notes.map((t) => h("p", null, ui(t)))));
+  return sec;
+}
 function predSection(m) {
   const p = state.pred;
   const sec = h("section", { class: "panel", id: "pred" }, h("h2", null, ui("盤口預測")));
