@@ -761,12 +761,13 @@ function absenceList(model, side, ti) {
     seen.add(k);
     out.push(x);
   };
-  for (const m of info.manual) push({ name: playerZh(m.name) || m.name, status: m.status || "傷停", detail: m.detail || "", src: m.source || "知識卡", checked: m.checked || "", kind: "manual" });
+  const jerseyOf = (en, id) => { const all = [...(info.roster.players || []), ...(model.roster?.[side]?.players || [])]; const hit = all.find((p) => (id && p.id === id) || (en && (p.en === en || p.name === en))); return hit?.jersey || ""; };
+  for (const m of info.manual) push({ en: m.en || m.name, jersey: m.jersey || jerseyOf(m.en || m.name), name: playerZh(m.name) || m.name, status: m.status || "傷停", detail: m.detail || "", src: m.source || "知識卡", checked: m.checked || "", kind: "manual" });
   for (const p of info.roster.players) {
     if (p.injuries.length) {
       const i = p.injuries[0];
-      push({ id: p.id, name: p.name, status: i.status || "傷停", detail: i.detail, ret: i.ret, src: "ESPN", kind: "espn" });
-    } else if (!p.active) push({ id: p.id, name: p.name, status: p.statusText || "非可出賽狀態", src: "ESPN", kind: "espn" });
+      push({ id: p.id, en: p.en, jersey: p.jersey, name: p.name, status: i.status || "傷停", detail: i.detail, ret: i.ret, src: "ESPN", kind: "espn" });
+    } else if (!p.active) push({ id: p.id, en: p.en, jersey: p.jersey, name: p.name, status: p.statusText || "非可出賽狀態", src: "ESPN", kind: "espn" });
   }
   const { usage, lastSquad, lastReds, games } = info.recent;
   const today = model.roster?.[side]?.players || [];
@@ -775,17 +776,28 @@ function absenceList(model, side, ti) {
   const regulars = [...usage.values()].filter((u) => u.starts >= 2 || u.min >= 180);
   for (const u of regulars) {
     const name = playerZh(u.en);
-    if (today.length && !todaySet.has(u.id)) push({ id: u.id, name, status: "今日未進大名單", detail: `近 ${games} 場先發 ${u.starts} 次、${u.min} 分鐘的主力`, src: "ESPN 今日名單比對", kind: "infer" });
-    else if (!today.length && lastSquad && !lastSquad.has(u.id) && u.idx[0] !== 0) push({ id: u.id, name, status: "上一場未進大名單", detail: `近 ${games} 場先發 ${u.starts} 次；可能傷停、停賽或輪休`, src: "ESPN 近 5 場名單推測", kind: "infer" });
+    if (today.length && !todaySet.has(u.id)) push({ id: u.id, en: u.en, jersey: jerseyOf(u.en, u.id), name, status: "今日未進大名單", detail: `近 ${games} 場先發 ${u.starts} 次、${u.min} 分鐘的主力`, src: "ESPN 今日名單比對", kind: "infer" });
+    else if (!today.length && lastSquad && !lastSquad.has(u.id) && u.idx[0] !== 0) push({ id: u.id, en: u.en, jersey: jerseyOf(u.en, u.id), name, status: "上一場未進大名單", detail: `近 ${games} 場先發 ${u.starts} 次；可能傷停、停賽或輪休`, src: "ESPN 近 5 場名單推測", kind: "infer" });
   }
   for (const id of lastReds) {
     const u = usage.get(id);
-    push({ id, name: playerZh(u?.en || byId.get(id)?.en || ""), status: "上一場被罰下", detail: "紅牌通常至少停賽一場，請確認聯賽紀律公告", src: "ESPN 上一場紀錄", kind: "infer" });
+    push({ id, en: u?.en || byId.get(id)?.en || "", jersey: jerseyOf(u?.en, id), name: playerZh(u?.en || byId.get(id)?.en || ""), status: "上一場被罰下", detail: "紅牌通常至少停賽一場，請確認聯賽紀律公告", src: "ESPN 上一場紀錄", kind: "infer" });
   }
   for (const p of info.roster.players) {
-    if (p.yc >= 4) push({ id: p.id + "-yc", name: p.name, status: `黃牌累積 ${p.yc} 張`, detail: "接近停賽門檻（各聯賽門檻不同）", src: "ESPN 本季數據", kind: "risk" });
+    if (p.yc >= 4) push({ id: p.id + "-yc", en: p.en, jersey: p.jersey, name: p.name, status: `黃牌累積 ${p.yc} 張`, detail: "接近停賽門檻（各聯賽門檻不同）", src: "ESPN 本季數據", kind: "risk" });
   }
+  if (typeof warmNames === "function") warmNames(out.map((x) => x.en).filter(Boolean));
+  for (const x of out) x.name = absLabel(x);
   return out;
+}
+
+/* 缺陣球員：背號＋中文（英文），查不到中文譯名的標音譯 */
+function absLabel(x) {
+  const en = String(x.en || "").trim();
+  const info = en && typeof nameInfo === "function" ? nameInfo(en) : null;
+  let zh = info?.zh || (en ? playerZh(en) : "") || x.name || en;
+  const phon = info?.source === "phon";
+  return `${x.jersey ? `${x.jersey} 號 ` : ""}${zh}${phon ? "（音譯）" : ""}${en && en !== zh ? `（${en}）` : ""}`;
 }
 
 function injuryBlock(model) {

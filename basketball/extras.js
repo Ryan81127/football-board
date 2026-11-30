@@ -87,9 +87,9 @@ function bxSideFacts(m, side) {
   const f = typeof formOf === "function" ? formOf(m, side) : null;
   if (f) out.push(["事實", `近 ${f.n} 場 ${f.w} 勝 ${f.n - f.w} 敗，平均分差 ${f.diff >= 0 ? "+" : ""}${bxNum(f.diff)}：${f.games.map((g) => (g.result === "W" ? "勝" : "負")).join("")}。`]);
   const lead = (m.leaders?.[side] || []).filter((l) => l.name);
-  if (lead.length) out.push(["事實", `數據領袖：${lead.slice(0, 3).map((l) => `${l.name} ${l.display}${bxUnit(l.key)}`).join("、")}${m.status.phase === "pre" ? "（本季場均）" : "（本場）"}。`]);
+  if (lead.length) out.push(["事實", `數據領袖：${lead.slice(0, 3).map((l) => `${typeof nameText === "function" ? nameText(l.en, l.jersey || bxJersey(m, side, l.en), l.name) : l.name} ${l.display}${bxUnit(l.key)}`).join("、")}${m.status.phase === "pre" ? "（本季場均）" : "（本場）"}。`]);
   const inj = (m.injuries?.[side] || []).filter((i) => /Out|Doubtful/i.test(i.status));
-  if (inj.length) out.push(["事實", `確定或可能缺陣：${inj.map((i) => `${i.name}（${i.statusZh}）`).join("、")}。`]);
+  if (inj.length) out.push(["事實", `確定或可能缺陣：${inj.map((i) => `${typeof nameText === "function" ? nameText(i.en, i.jersey || bxJersey(m, side, i.en), i.name) : i.name}（${i.statusZh}）`).join("、")}。`]);
   else if (!m.league) out.push(["事實", "ESPN 傷兵名單沒有確定缺陣的球員。"]);
   const r = bxRoster.get(t.id);
   if (r?.coach) out.push(["事實", `總教練 ${r.coach.firstName} ${r.coach.lastName}，ESPN 記錄執教第 ${Number(r.coach.experience || 0) + 1} 年。`]);
@@ -167,7 +167,7 @@ function bxInplay(m) {
   }
   if (m.status.phase !== "pre" && (m.home.score === "" || m.away.score === "" || (m.status.phase === "live" && !Number.isFinite(m.status.secLeft)))) {
     sec.append(bxList([
-      ["計算", `賽前基準：${p.mu >= 0 ? m.home.name : m.away.name} 贏 ${bxNum(Math.abs(p.mu))} 分、總分 ${bxNum(p.muT, 0)}、主隊勝率 ${pct(p.pHome)}。`],
+      ["計算", `${p.rebuilt ? "賽前基準（開賽後重建）" : "賽前基準"}：${p.mu >= 0 ? m.home.name : m.away.name} 贏 ${bxNum(Math.abs(p.mu))} 分、總分 ${bxNum(p.muT, 0)}、主隊勝率 ${pct(p.pHome)}。`],
       ["資料不足", "這個聯賽的來源沒有即時比分或比賽時間，無法推算滾球；請對照外部連結的即時比分。"]
     ]));
     return sec;

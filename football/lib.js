@@ -22,6 +22,7 @@ const LEAGUES = [
   { slug: "aus.w.1", name: "澳女足" },
   { slug: "kor.1", name: "韓K聯" },
   { slug: "idn.1", name: "印尼超" },
+  { slug: "idn.2", name: "印尼甲" },
   { slug: "jpn.w.1", name: "日女職" }
 ];
 
