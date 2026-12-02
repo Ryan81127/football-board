@@ -33,8 +33,8 @@ global.fetch = async (url) => {
 
 const files = [...fs.readFileSync(path.join(dir, "index.html"), "utf8").matchAll(/src="([a-z0-9]+\.js)/g)].map((m) => m[1]).filter((f) => f !== "app.js");
 const appSrc = fs.readFileSync(path.join(dir, "app.js"), "utf8").replace(/\nboot\(\);?\s*$/, "\n");
-const src = files.map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n") + "\n" + appSrc + `
-;globalThis.__t = { state, v2Render, situationStrip, v2Sit, v2Store, loadV2, simWrite, simKey, v2Ctx, stCache, mvSched, motivation, cmFacts, marketPanel, m2RankAfter, m2Grade, aiRewrite, aiBlock, ensureDeepH2H, h2hSummary, h2hBlock, liveCard, stickyBar, bcLines, bcNodeCard, bcNodes, bcScene, timeline, onPitchTable, recapBlock, subsBlock, fbAnchorCard, fbAnchorFill, absLabel };`;
+const src = [...files.map((f) => fs.readFileSync(path.join(dir, f), "utf8")), fs.readFileSync(path.join(dir, "../shared/hostcheck.js"), "utf8")].join("\n") + "\n" + appSrc + `
+;globalThis.__t = { state, v2Render, situationStrip, v2Sit, v2Store, loadV2, simWrite, simKey, v2Ctx, stCache, mvSched, motivation, cmFacts, marketPanel, m2RankAfter, m2Grade, aiRewrite, aiBlock, ensureDeepH2H, h2hSummary, h2hBlock, liveCard, stickyBar, bcLines, bcNodeCard, bcNodes, bcScene, timeline, onPitchTable, recapBlock, subsBlock, fbAnchorCard, fbAnchorFill, absLabel, fbHostCheck, hcFill };`;
 (0, eval)(src);
 const { state, v2Render, situationStrip, v2Sit, v2Store, loadV2, simWrite, simKey, v2Ctx, stCache, m2RankAfter, m2Grade, aiRewrite, aiBlock, cmFacts, motivation, ensureDeepH2H, h2hSummary, h2hBlock } = globalThis.__t;
 
@@ -73,6 +73,22 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     app.replaceChildren();
   }
   ok("主播快卡：現在就能說＋收集各區口播重點；缺陣球員顯示背號＋中文（英文）");
+  {
+    const T = globalThis.__t;
+    const app = document.getElementById("app");
+    app.replaceChildren();
+    const hc = T.fbHostCheck(model);
+    const cards = document.createElement("section"); cards.id = "cards";
+    cards.innerHTML = '<div class="script lead"><p class="say">冷知識：這是兩隊史上第 3 次交手。</p></div>';
+    app.append(hc, cards);
+    T.hcFill();
+    const txt = hc.textContent;
+    for (const k of ["開場歡迎", "人設建立", "平淡期", "精彩鏡頭", "互動", "回應彈幕", "留人", "情緒", "滾盤盤口分析", "總節奏"]) assert.ok(txt.includes(k), "評分檢查缺：" + k);
+    assert.ok(![...hc.querySelectorAll(".hc-item > summary b")].some((b) => /\. 福利$/.test(b.textContent)), "福利已改成滾盤盤口分析");
+    assert.ok(hc.querySelector("[data-hc=filler]").textContent.includes("冷知識"), "平淡期要收進知識卡");
+    app.replaceChildren();
+  }
+  ok("主播評分檢查：9 項＋滾盤盤口分析，平淡期素材自動收集");
   {
     const T = globalThis.__t;
     const goalModel = { ...model, minute: { phase: "live", state: "in", period: 2, base: 72, label: "72'" }, home: { ...model.home, score: "1" }, away: { ...model.away, score: "1" },

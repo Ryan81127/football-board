@@ -158,3 +158,31 @@ function anchorCard(m) {
     h("p", { class: "faint" }, ui("事實：來源查得到；計算：看板用數字算的；推測：看板的判斷，口播時請用「看起來」「可能」帶過。")));
   return sec;
 }
+
+/* 主播評分檢查表的資料（籃球） */
+function bbHostCheck(m) {
+  if (typeof hostCheck !== "function" || !m) return null;
+  const H = m.home.name;
+  const A = m.away.name;
+  const p = anPred(m);
+  let fav = "", dog = "", favWhy = "", dogWhy = "";
+  if (p && Number.isFinite(p.mu) && Math.abs(p.mu) >= 1) {
+    const homeFav = p.mu > 0;
+    fav = homeFav ? H : A; dog = homeFav ? A : H;
+    const ph = Number.isFinite(p.pHome) ? (homeFav ? p.pHome : 1 - p.pHome) : null;
+    favWhy = `看板模型看好贏約 ${anNum(Math.abs(p.mu), 0)} 分${ph ? `、勝率 ${Math.round(ph * 100)}%` : ""}`;
+    dogWhy = "籃球一波 10-0 就能翻盤";
+  }
+  const odds = [];
+  if (p && Number.isFinite(p.mu)) {
+    odds.push(`看板模型：${p.mu >= 0 ? H : A} 贏約 ${anNum(Math.abs(p.mu), 0)} 分、總分約 ${anNum(p.muT, 0)}（僅供參考）。`);
+    if (Number.isFinite(p.line)) odds.push(`盤口讓分 ${H} ${p.line > 0 ? "+" : ""}${p.line}、大小分 ${p.total ?? "–"}；模型跟盤口差 ${anNum(Math.abs(p.mu + p.line), 1)} 分。`);
+    else odds.push("這場沒有公開盤口，看板只能給得失分模型；開打後在主播快卡輸入比分，就能看滾盤推算。");
+  }
+  const ph = m.status?.phase;
+  const live = m.status?.state === "in";
+  return hostCheck({ sport: "basketball", home: H, away: A, comp: m.comp || "", kickoff: m.kickoff || m.date, venue: (m.venue || "").replace(/（.*?）/, ""),
+    phase: ph === "pre" ? "pre" : live ? "live" : "post",
+    score: m.home.score !== "" && m.away.score !== "" ? `${H} ${m.home.score}：${m.away.score} ${A}` : "",
+    fav, dog, favWhy, dogWhy, odds, next: "" });
+}

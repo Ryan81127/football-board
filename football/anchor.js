@@ -2,7 +2,7 @@
    最上面是「現在就能說」的一句（依比賽階段），下面依區塊列出，每句可單獨複製，也能全部複製。
    內容直接取自各區已經寫好的口播重點，所以和下方資料永遠一致；各區載入後會自動補上。 */
 
-const FB_ANCHOR_SKIP = new Set(["anchor", "kit", "mood", "links"]);
+const FB_ANCHOR_SKIP = new Set(["anchor", "hostcheck", "kit", "mood", "links"]);
 let fbAnchorTimer = 0;
 let fbAnchorObs = null;
 
@@ -89,4 +89,33 @@ function fbAnchorCard(model) {
     h("p", { class: "faint" }, ui("這裡的句子直接取自下方各區的口播重點；各區標的事實／計算／推測與來源，點標題就能看到。")));
   fbAnchorWatch();
   return sec;
+}
+
+/* 主播評分檢查表的資料（足球） */
+function fbHostCheck(model) {
+  if (typeof hostCheck !== "function" || !model) return null;
+  const H = typeof bcTeam === "function" ? bcTeam(model, "home") : model.home.name;
+  const A = typeof bcTeam === "function" ? bcTeam(model, "away") : model.away.name;
+  const ph = model.minute?.phase;
+  const done = ph === "ft" || model.minute?.state === "post";
+  const data = state.pred && state.pred.id === model.id ? state.pred.data : null;
+  const ml = data?.markets?.find((x) => x.id === "ml");
+  let fav = "", dog = "", favWhy = "", dogWhy = "";
+  if (ml?.rows) {
+    const hw = ml.rows.find((r) => r.k === "home")?.p || 0;
+    const aw = ml.rows.find((r) => r.k === "away")?.p || 0;
+    const pc = (x) => `${Math.round(x * 100)}%`;
+    if (Math.abs(hw - aw) >= 0.03) {
+      const homeFav = hw > aw;
+      fav = homeFav ? H : A; dog = homeFav ? A : H;
+      favWhy = `看板模型勝率 ${pc(Math.max(hw, aw))}，比對手高`;
+      dogWhy = `模型只給 ${pc(Math.min(hw, aw))}，但足球一球就能改變一切`;
+    }
+  }
+  const odds = (data?.markets || []).filter((x) => ["ml", "ah", "ou"].includes(x.id) && x.lean).map((x) => `${x.title}：${x.lean}（看板模型，僅供參考）。`);
+  const l = typeof bcLines === "function" ? bcLines(model) : {};
+  return hostCheck({ sport: "football", home: H, away: A, comp: model.leagueName, kickoff: model.kickoff, venue: model.venue,
+    phase: ph === "pre" ? "pre" : done ? "post" : "live",
+    score: ph === "pre" ? "" : `${H} ${model.home.score ?? 0}：${model.away.score ?? 0} ${A}`,
+    fav, dog, favWhy, dogWhy, odds, next: l.next || "" });
 }
