@@ -12,6 +12,7 @@ const LEAGUES = [
   { slug: "uefa.champions", name: "歐冠" },
   { slug: "uefa.europa", name: "歐霸" },
   { slug: "afc.champions", name: "亞冠" },
+  { slug: "afc.cup", name: "亞冠二級" },
   { slug: "usa.1", name: "美職聯" },
   { slug: "jpn.1", name: "日職聯" },
   { slug: "fifa.world", name: "世界盃" },
@@ -53,6 +54,7 @@ const STATUS_ZH = {
 };
 
 const TEAM_ZH = {
+  21432: "金邊皇冠", 131373: "江原FC",
   18004: "東北聯", 18894: "旁遮普FC",
   162: "義大利", 164: "西班牙", 202: "阿根廷", 204: "玻利維亞", 205: "巴西", 207: "智利",
   208: "哥倫比亞", 209: "厄瓜多", 210: "巴拉圭", 211: "秘魯", 212: "烏拉圭", 213: "委內瑞拉",
@@ -674,7 +676,7 @@ async function probeRange(days) {
   }
 }
 
-const RANGE_BAD = new Set(["jpn.1", "afc.champions"]);
+const RANGE_BAD = new Set(["jpn.1", "afc.champions", "afc.cup"]);
 async function fetchLeague(slug, days) {
   if (state.rangeMode === "on") {
     if (state.rangeCache && state.rangeCache.slug === slug) {

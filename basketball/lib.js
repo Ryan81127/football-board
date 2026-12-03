@@ -1,5 +1,20 @@
 /* NBA 資料層：ESPN 賽程、比賽摘要（逐球紀錄、數據、傷兵、盤口、勝率）、新聞。 */
-const API = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
+const ESPN_BB = "https://site.api.espn.com/apis/site/v2/sports/basketball/";
+/* ESPN 有資料的聯賽：NBA、NBL（澳洲職籃） */
+const ESPN_LEAGUES = ["nba", "nbl"];
+function espnLeague() { const l = typeof currentLeague === "function" ? currentLeague() : "nba"; return ESPN_LEAGUES.includes(l) ? l : "nba"; }
+function isEspnLeague() { const l = typeof currentLeague === "function" ? currentLeague() : "nba"; return ESPN_LEAGUES.includes(l); }
+function espnApi() { return ESPN_BB + espnLeague(); }
+const NBL_ZH = {
+  "Adelaide 36ers": "阿德萊德36人", "Brisbane Bullets": "布里斯本子彈", "Cairns Taipans": "凱恩斯大班蛇", "Illawarra Hawks": "伊拉瓦拉老鷹",
+  "Melbourne United": "墨爾本聯", "New Zealand Breakers": "紐西蘭破浪者", "Perth Wildcats": "伯斯野貓",
+  "South East Melbourne Phoenix": "東南墨爾本鳳凰", "Sydney Kings": "雪梨國王", "Tasmania JackJumpers": "塔斯馬尼亞跳蟻"
+};
+function espnTeamZh(t) {
+  if (!t) return "";
+  if (espnLeague() === "nbl") return NBL_ZH[t.displayName] || NBL_ZH[t.name] || t.shortDisplayName || t.displayName || t.abbreviation || "";
+  return teamZh(t.id, t.shortDisplayName || t.displayName);
+}
 
 const TEAM_ZH = {
   1: "老鷹", 2: "塞爾提克", 3: "鵜鶘", 4: "公牛", 5: "騎士", 6: "獨行俠", 7: "金塊", 8: "活塞", 9: "勇士", 10: "火箭",
@@ -128,7 +143,7 @@ function sideOf(c) {
   const id = String(t.id || c.id || "");
   return {
     id,
-    name: teamZh(id, t.shortDisplayName || t.displayName),
+    name: espnTeamZh(t),
     rawName: t.displayName || "",
     abbr: t.abbreviation || "",
     logo: t.logo || t.logos?.[0]?.href || "",
@@ -170,11 +185,11 @@ function dayTtl(day) {
 }
 
 async function fetchDay(day) {
-  const key = day;
+  const key = espnLeague() + ":" + day;
   const hit = dayCache.get(key);
   if (hit && Date.now() - hit.t < dayTtl(day)) return hit.events;
   try {
-    const data = await fetchJson(`${API}/scoreboard?dates=${etDate(day)}`);
+    const data = await fetchJson(`${espnApi()}/scoreboard?dates=${etDate(day)}`);
     dayCache.set(key, { t: Date.now(), events: data.events || [] });
     return data.events || [];
   } catch (err) {
@@ -339,7 +354,7 @@ function readForm(data) {
         id: String(e.id || ""),
         date: e.gameDate,
         result: e.gameResult,
-        opp: teamZh(e.opponent?.id, e.opponent?.abbreviation),
+        opp: espnLeague() === "nbl" ? espnTeamZh(e.opponent) : teamZh(e.opponent?.id, e.opponent?.abbreviation),
         oppId: String(e.opponent?.id || ""),
         home: isHome,
         pf: isHome ? hs : as,
@@ -483,7 +498,7 @@ function readRoute() {
   const event = q.get("event") || "";
   let league = q.get("league") || "";
   if (!league && /^S\d+G\d+N\d+$/i.test(event)) league = "kbl";
-  if (!["kbl", "bj", "wnbl", "fiba"].includes(league)) league = "nba";
+  if (!["kbl", "bj", "wnbl", "fiba", "nbl"].includes(league)) league = "nba";
   return { event, day: q.get("day") || "", tab: q.get("tab") || "", league };
 }
 

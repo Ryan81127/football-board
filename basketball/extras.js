@@ -37,7 +37,7 @@ async function ensureBxRoster(m) {
     const id = m[side].id;
     if (bxRoster.has(id)) continue;
     bxRoster.set(id, { status: "loading" });
-    fetchJson(`${API}/teams/${id}/roster`, new AbortController().signal)
+    fetchJson(`${espnApi()}/teams/${id}/roster`, new AbortController().signal)
       .then((j) => bxRoster.set(id, { status: "ok", coach: (j.coach || [])[0] || null, athletes: j.athletes || [] }))
       .catch(() => bxRoster.set(id, { status: "error" }))
       .finally(() => maybeRender({ soft: true }));
@@ -387,12 +387,12 @@ async function ensureBxLast(m, side) {
   if (bxLast.has(id)) return;
   bxLast.set(id, { status: "loading" });
   try {
-    const sc = await fetchJson(`${API}/teams/${id}/schedule`, new AbortController().signal);
+    const sc = await fetchJson(`${espnApi()}/teams/${id}/schedule`, new AbortController().signal);
     const kick = new Date(m.kickoff || m.date || Date.now()).getTime();
     const past = (sc.events || []).filter((e) => e.competitions?.[0]?.status?.type?.completed && new Date(e.date).getTime() < kick - 3600000).sort((a, b) => new Date(b.date) - new Date(a.date));
     const last = past[0];
     if (!last) { bxLast.set(id, { status: "none" }); return; }
-    const s = await fetchJson(`${API}/summary?event=${last.id}`, new AbortController().signal);
+    const s = await fetchJson(`${espnApi()}/summary?event=${last.id}`, new AbortController().signal);
     const blk = (s.boxscore?.players || []).find((b) => String(b.team?.id) === String(id));
     const starters = (blk?.statistics?.[0]?.athletes || []).filter((a) => a.starter).map((a) => ({ id: String(a.athlete?.id || ""), name: playerZh(a.athlete?.displayName || ""), pos: a.athlete?.position?.abbreviation || "" }));
     const restDays = Math.floor((kick - new Date(last.date).getTime()) / 86400000);
@@ -456,7 +456,7 @@ async function ensureBxH2H(m) {
   const found = new Map();
   await Promise.all(Array.from({ length: 6 }, (_, i) => year - i).map(async (y) => {
     try {
-      const j = await fetchJson(`${API}/teams/${m.home.id}/schedule?season=${y}`, new AbortController().signal);
+      const j = await fetchJson(`${espnApi()}/teams/${m.home.id}/schedule?season=${y}`, new AbortController().signal);
       for (const e of j.events || []) {
         const c = e.competitions?.[0];
         if (!c?.status?.type?.completed || new Date(e.date).getTime() >= kick - 3600000) continue;
