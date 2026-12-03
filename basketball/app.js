@@ -71,7 +71,7 @@ function setLeague(id) {
 }
 function sportSwitch() {
   const league = currentLeague();
-  const items = [["nba", "NBA"], ["kbl", "韓籃甲"], ["bj", "日本B聯賽"], ["wnbl", "澳女聯"], ["fiba", "FIBA 國家隊"]];
+  const items = [["nba", "NBA"], ["nbl", "NBL 澳職籃"], ["kbl", "韓籃甲"], ["bj", "日本B聯賽"], ["wnbl", "澳女聯"], ["fiba", "FIBA 國家隊"]];
   return h("nav", { class: "sport-switch" },
     h("a", { href: "../football/" }, "⚽ ", ui("足球")),
     ...items.map(([id, label]) => h("a", {
@@ -225,7 +225,7 @@ function countdown(iso) {
 function matchCard(m) {
   const live = m.state === "in";
   const pre = m.state === "pre";
-  const league = m.league || "nba";
+  const league = m.league || currentLeague();
   const card = h("a", { class: live ? "match-card live" : pre ? "match-card pre" : "match-card post", href: league === "nba" ? `?event=${m.id}` : `?league=${league}&event=${m.id}` });
   card.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -234,7 +234,7 @@ function matchCard(m) {
   });
   card.append(
     h("div", { class: "card-top" },
-      h("span", { class: "pill" }, ui(m.league === "kbl" ? "韓籃甲" : m.league === "bj" ? "日本B聯賽" : m.league === "wnbl" ? "澳女聯" : m.league === "fiba" ? (m.comp || "FIBA") : "NBA")),
+      h("span", { class: "pill" }, ui(m.league === "kbl" ? "韓籃甲" : m.league === "bj" ? "日本B聯賽" : m.league === "wnbl" ? "澳女聯" : m.league === "fiba" ? (m.comp || "FIBA") : espnLeague() === "nbl" ? "NBL" : "NBA")),
       h("span", null, `${taipeiYmd(m.date) !== state.day ? shortDate(m.date) + " " : ""}${taipeiHM(m.date)} 台北`),
       h("span", { class: "pill" }, live ? [h("span", { class: "live-dot" }), ui(m.clock)] : ui(m.clock))
     ),
@@ -268,7 +268,7 @@ function linksBlock(model) {
   const g = (site, extra) => `https://www.google.com/search?q=${encodeURIComponent(`${q} ${extra || ""} site:${site}`)}`;
   const items = [
     ["NBA 官網", model ? `https://www.nba.com/search?filters=&q=${encodeURIComponent(q)}` : "https://www.nba.com/games"],
-    ["ESPN", model ? `https://www.espn.com/nba/game/_/gameId/${model.id}` : "https://www.espn.com/nba/scoreboard"],
+    ["ESPN", model ? `https://www.espn.com/${espnLeague()}/game/_/gameId/${model.id}` : `https://www.espn.com/${espnLeague()}/scoreboard`],
     ["Basketball Reference", g("basketball-reference.com")],
     ["傷兵（Rotowire）", "https://www.rotowire.com/basketball/nba-lineups.php"],
     ["Covers 盤口", g("covers.com", "odds")],
@@ -727,11 +727,11 @@ function savedPredBlock(m) {
 /* ---------- 載入 ---------- */
 
 async function loadSchedule(mode) {
-  if (currentLeague() !== "nba") {
+  if (!isEspnLeague()) {
     try { await loadAsiaSchedule(); }
     catch (err) {
       if (err.name === "AbortError") return;
-      if (currentLeague() === "nba") return;
+      if (isEspnLeague()) return;
       state.scheduleError = true;
       if (!readRoute().event) maybeRender({ soft: true });
     }
@@ -745,7 +745,7 @@ async function loadSchedule(mode) {
     const results = await Promise.allSettled(days.map((d) => limit(() => fetchDay(d))));
     const ok = results.filter((r) => r.status === "fulfilled");
     if (!ok.length) throw new Error("schedule");
-    if (!scheduleFresh(token) || currentLeague() !== "nba") return;
+    if (!scheduleFresh(token) || !isEspnLeague()) return;
     const map = new Map(state.matches.map((m) => [m.id, m]));
     for (const r of ok) for (const ev of r.value) map.set(String(ev.id), normalizeEvent(ev));
     state.matches = [...map.values()];
@@ -757,21 +757,21 @@ async function loadSchedule(mode) {
     if (err.name === "AbortError") return;
     state.scheduleError = true;
   }
-  if (scheduleFresh(token) && currentLeague() === "nba" && !readRoute().event) maybeRender({ soft: true });
+  if (scheduleFresh(token) && isEspnLeague() && !readRoute().event) maybeRender({ soft: true });
 }
 
 async function loadNews() {
-  if (currentLeague() !== "nba") return;
+  if (!isEspnLeague()) return;
   try {
-    const data = await fetchJson(`${API}/news?limit=12`, new AbortController().signal);
-    if (currentLeague() !== "nba") return;
+    const data = await fetchJson(`${espnApi()}/news?limit=12`, new AbortController().signal);
+    if (!isEspnLeague()) return;
     state.news = (data.articles || []).map((a) => ({ title: a.headline, url: a.links?.web?.href || "", at: a.published })).filter((a) => a.title);
     if (!readRoute().event) maybeRender({ soft: true });
   } catch { /* 新聞抓不到就算了 */ }
 }
 
 async function loadMatch(id) {
-  if (currentLeague() !== "nba") {
+  if (!isEspnLeague()) {
     state.summaryLoading = true;
     try { await loadAsiaMatch(id); }
     catch (err) {
@@ -785,9 +785,9 @@ async function loadMatch(id) {
   const token = scheduleToken;
   try {
     const ctl = new AbortController();
-    const data = await fetchJson(`${API}/summary?event=${id}&_=${Date.now()}`, ctl.signal);
+    const data = await fetchJson(`${espnApi()}/summary?event=${id}&_=${Date.now()}`, ctl.signal);
     const model = buildModel(data);
-    if (!scheduleFresh(token) || currentLeague() !== "nba" || readRoute().event !== id) return;
+    if (!scheduleFresh(token) || !isEspnLeague() || readRoute().event !== id) return;
     if (model.status.phase === "pre") state.pred = null;
     state.model = model;
     state.summaryError = false;
@@ -810,7 +810,7 @@ async function loadRoute() {
   } else {
     render();
     await loadSchedule("near");
-    if (currentLeague() === "nba") {
+    if (isEspnLeague()) {
       loadSchedule("full");
       loadNews();
     }
@@ -845,7 +845,7 @@ function sigOf(ev) {
 }
 
 async function pulse() {
-  if (currentLeague() !== "nba") return;
+  if (!isEspnLeague()) return;
   if (document.hidden || state.pulseBusy) return;
   const route = readRoute();
   const m = state.model;
@@ -857,7 +857,7 @@ async function pulse() {
     const days = [addDays(base, -1), base];
     const evs = [];
     for (const d of days) {
-      const res = await fetch(`${API}/scoreboard?dates=${etDate(d)}&_=${Date.now()}`, { cache: "no-store" });
+      const res = await fetch(`${espnApi()}/scoreboard?dates=${etDate(d)}&_=${Date.now()}`, { cache: "no-store" });
       if (res.ok) evs.push(...((await res.json()).events || []));
     }
     state.pulseAt = Date.now();

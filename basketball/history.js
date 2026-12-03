@@ -61,7 +61,7 @@ async function bhModel(id, league) {
   if (league === "bj") return loadBjMatch(id);
   if (league === "wnbl") return loadWnblMatch(id);
   if (league === "fiba") return loadWnblMatch(id, "fiba");
-  return buildModel(await fetchJson(`${API}/summary?event=${encodeURIComponent(id)}`, new AbortController().signal));
+  return buildModel(await fetchJson(`${espnApi()}/summary?event=${encodeURIComponent(id)}`, new AbortController().signal));
 }
 
 async function bhLoad(force) {

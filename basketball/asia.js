@@ -103,11 +103,12 @@ function leagueTitle() {
   if (id === "bj") return "日本B聯賽轉播看板";
   if (id === "wnbl") return "澳女聯 WNBL 轉播看板";
   if (id === "fiba") return "FIBA 國家隊（世亞預／亞杯預）轉播看板";
+  if (id === "nbl") return "NBL 澳洲職籃轉播看板";
   return "NBA 轉播看板";
 }
 function leaguePill() {
   const id = currentLeague();
-  return id === "kbl" ? "韓籃甲" : id === "bj" ? "日本B聯賽" : id === "wnbl" ? "澳女聯" : id === "fiba" ? "FIBA 國家隊" : "NBA";
+  return id === "kbl" ? "韓籃甲" : id === "bj" ? "日本B聯賽" : id === "wnbl" ? "澳女聯" : id === "fiba" ? "FIBA 國家隊" : id === "nbl" ? "NBL 澳職籃" : "NBA";
 }
 function kblName(code, fallback) {
   return (KBL_TEAMS[String(code)] || [fallback || String(code)])[0];
