@@ -2,7 +2,7 @@
 
 const NAV_ICON = {
   pred: "🎯", moves: "📈", inj: "🩹", roster: "👥", ladder: "🏆", form: "📊", cards: "🗂️", news: "📰", links: "🔗",
-  anchor: "🎙️", moments: "💬", kit: "🎽", banter: "🎤", subs: "🔄", preview: "🔭", "preview-home": "🏠", "preview-away": "✈️", inplay: "🎲", stars: "⭐", history: "📖", coaches: "👔", venue: "🏟️", lineups: "👥", qlive: "⏱️", recap: "📝", tstats: "📊", box: "🏀", plays: "🎬", savedpred: "📒", full: "🧾"
+  anchor: "🎙️", hostcheck: "📋", moments: "💬", kit: "🎽", banter: "🎤", subs: "🔄", preview: "🔭", "preview-home": "🏠", "preview-away": "✈️", inplay: "🎲", stars: "⭐", history: "📖", coaches: "👔", venue: "🏟️", lineups: "👥", qlive: "⏱️", recap: "📝", tstats: "📊", box: "🏀", plays: "🎬", savedpred: "📒", full: "🧾"
 };
 
 function navLabel(text) {

@@ -115,3 +115,5 @@ body.focus-on .match-nav { display: none; }
 .anchor-tag.ask { background: rgba(167,139,250,.18); color: #c4b5fd; }
 .anchor-group { margin: 6px 0 10px; }
 .anchor-gk a { color: #f0c36a; font-weight: 700; text-decoration: none; }
+.hc-item { border-top: 1px solid rgba(255,255,255,.1); padding: 6px 0; }
+.hc-item > summary { cursor: pointer; line-height: 1.6; }
