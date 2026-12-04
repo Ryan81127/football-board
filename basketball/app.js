@@ -324,6 +324,8 @@ function renderMatch(app, route) {
   const phase = m.status.phase;
   const pre = phase === "pre";
   const live = m.status.state === "in";
+  if (typeof espnSeasonFill === "function") espnSeasonFill(m);
+  if (typeof moddsApply === "function") moddsApply(m);
   let blocks;
   if (pre) {
     ensurePrediction(m);
@@ -443,7 +445,9 @@ function predSection(m) {
   const p = state.pred;
   const sec = h("section", { class: "panel", id: "pred" }, h("h2", null, ui("盤口預測")));
   if (!p) {
-    sec.append(h("p", { class: "muted" }, ui(m.league ? "還沒有足夠的本季得失分，暫時無法預測。" : "ESPN 還沒開出盤口、也沒有足夠的本季數據，暫時無法預測。開賽前 1–2 天通常會出現。")));
+    const loading = !m.league && typeof seasonCache !== "undefined" && ["home", "away"].some((sd) => seasonCache.get(`${espnLeague()}:${m[sd].id}`)?.status === "loading");
+    sec.append(h("p", { class: "muted" }, ui(loading ? "正在用球隊賽程逐場比分計算本季得失分…" : m.league ? "還沒有足夠的本季得失分，暫時無法預測。" : "ESPN 沒有盤口，賽程裡也找不到足夠的本季比分，暫時無法預測。可以先手動輸入其他平台的盤口。")));
+    if (typeof manualOddsBox === "function") sec.append(manualOddsBox(m) || "");
     return sec;
   }
   const H = m.home.name;
@@ -496,6 +500,8 @@ function predSection(m) {
   ];
   if (typeof aiSettings === "function") sec.append(aiSettings());
   sec.append(scriptBlock(lines, "賽前口播"));
+  if (typeof manualOddsBox === "function" && !m.league) sec.append(manualOddsBox(m) || "");
+  if (m.seasonComputed) sec.append(h("p", { class: "faint" }, ui("本季場均得失分：ESPN 沒提供，看板用兩隊賽程的逐場比分自己算（計算）。")));
   return sec;
 }
 
