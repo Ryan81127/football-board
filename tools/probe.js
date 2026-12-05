@@ -3,6 +3,11 @@
 const list = String(process.argv[2] || "").split(",").filter(Boolean);
 (async () => {
   for (const item of list) {
+    if (item.startsWith("raw=")) {
+      const u = `https://site.api.espn.com/apis/site/v2/sports/${item.slice(4).replaceAll("~", "&")}`;
+      try { const r = await fetch(u); const t = await r.text(); console.log(`== RAW ${u} → ${r.status}`); for (const ln of t.match(/.{1,3000}/gs) || []) console.log("RAWLINE " + ln); } catch (err) { console.log(`== RAW ERR ${err.message}`); }
+      continue;
+    }
     const [path, dates] = item.split(":");
     const url = `https://site.api.espn.com/apis/site/v2/sports/${path}/scoreboard${dates ? `?dates=${dates}` : ""}`;
     try {
