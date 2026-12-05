@@ -101,6 +101,7 @@ function otherLinks(m) {
     ["TAB NBL 盤口", "https://www.tab.com.au/sports/betting/Basketball/competitions/NBL"],
     ["Flashscore NBL", "https://www.flashscore.com/basketball/australia/nbl/"]
   ];
+  if (lg === "cba") return [["CBA 官方", "https://www.cbaleague.com/"], ["Flashscore CBA", "https://www.flashscore.com/basketball/china/cba/"]];
   if (lg === "fiba") return [["FIBA 官網", "https://www.fiba.basketball/en"], ["Flashscore FIBA", "https://www.flashscore.com/basketball/world/"]];
   if (lg === "wnbl") return [["WNBL 官方", "https://www.basketball.com.au/schedule/wnbl"], ["Sportsbet WNBL", "https://www.sportsbet.com.au/betting/basketball-aus-other"]];
   return [];

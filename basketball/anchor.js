@@ -40,7 +40,7 @@ function anBaseLines(m) {
   const H = m.home.name;
   const A = m.away.name;
   const out = [];
-  const comp = m.comp || (m.league === "fiba" ? "FIBA 國際賽" : "");
+  const comp = m.comp || (m.league === "fiba" ? "FIBA 國際賽" : m.league === "cba" ? "CBA" : "");
   out.push(["事實", `${anWhen(m)}${comp ? ` ${comp}` : ""}，${A} 對上 ${H}${m.venue ? `，地點在 ${m.venue.replace(/（.*?）/, "")}` : ""}${m.neutral ? "，中立場地" : ""}。`]);
   if (m.home.record || m.away.record) out.push(["事實", `賽前戰績：${H} ${m.home.record || "–"}、${A} ${m.away.record || "–"}。`]);
   const hs = m.season?.home;
