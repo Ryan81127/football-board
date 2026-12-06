@@ -1,0 +1,59 @@
+{
+ "source": "中國足協盃賽程快照：中國足協官方通知（雷速體育、網易、新浪轉載）；ESPN 沒有收錄",
+ "fetched": "2026-12-06 00:20 台北",
+ "season": "2026 中國足協盃",
+ "partial": true,
+ "note": "單場決賽，上海海港為名義主隊、地點在中立的蘇州奧體中心。冠軍直接拿到 2027/28 亞冠精英聯賽資格，亞軍拿亞冠二級。玉昆隊史第一次打進決賽；海港 2024 年拿過足協盃。準決賽：海港客場 2-0 贏十人應戰的北京國安；玉昆淘汰大連英博（比分未查證）。",
+ "teams": {
+  "SHP": {
+   "en": "Shanghai Port",
+   "zh": "上海海港",
+   "venue": "",
+   "logo": ""
+  },
+  "YNY": {
+   "en": "Yunnan Yukun",
+   "zh": "雲南玉昆",
+   "venue": "",
+   "logo": ""
+  },
+  "BJG": {
+   "en": "Beijing Guoan",
+   "zh": "北京國安",
+   "venue": "",
+   "logo": ""
+  },
+  "DLY": {
+   "en": "Dalian Yingbo",
+   "zh": "大連英博",
+   "venue": "",
+   "logo": ""
+  }
+ },
+ "games": [
+  {
+   "id": "cfa261120BJGSHP",
+   "week": 0,
+   "date": "2026-11-20T11:35Z",
+   "home": "BJG",
+   "away": "SHP",
+   "hs": 0,
+   "as": 2,
+   "venue": "",
+   "stage": "準決賽",
+   "events": []
+  },
+  {
+   "id": "cfa261206SHPYNY",
+   "week": 0,
+   "date": "2026-12-06T11:00Z",
+   "home": "SHP",
+   "away": "YNY",
+   "hs": null,
+   "as": null,
+   "venue": "蘇州奧體中心體育場",
+   "stage": "決賽（單場決勝，平手打加時、再平手點球）",
+   "events": []
+  }
+ ]
+}
