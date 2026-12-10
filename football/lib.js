@@ -11,6 +11,7 @@ const LEAGUES = [
   { slug: "fra.1", name: "法甲" },
   { slug: "uefa.champions", name: "歐冠" },
   { slug: "uefa.europa", name: "歐霸" },
+  { slug: "uefa.europa.conf", name: "歐協聯" },
   { slug: "afc.champions", name: "亞冠" },
   { slug: "afc.cup", name: "亞冠二級" },
   { slug: "usa.1", name: "美職聯" },
@@ -55,6 +56,7 @@ const STATUS_ZH = {
 };
 
 const TEAM_ZH = {
+  2528: "凱拉特", 8089: "克拉約瓦大學",
   21432: "金邊皇冠", 131373: "江原FC",
   18004: "東北聯", 18894: "旁遮普FC",
   162: "義大利", 164: "西班牙", 202: "阿根廷", 204: "玻利維亞", 205: "巴西", 207: "智利",
@@ -1577,7 +1579,7 @@ function parseOverview(data, leagueSlug) {
   if (!stats || !Array.isArray(stats.names) || !Array.isArray(stats.splits)) return [];
   const hint = {
     "eng.1": "英超", "esp.1": "西甲", "ita.1": "義甲", "ger.1": "德甲", "fra.1": "法甲",
-    "uefa.champions": "歐冠", "uefa.europa": "歐霞", "usa.1": "美職聯", "jpn.1": "J1", "fifa.world": "世界盃"
+    "uefa.champions": "歐冠", "uefa.europa": "歐霸", "uefa.europa.conf": "歐協聯", "usa.1": "美職聯", "jpn.1": "J1", "fifa.world": "世界盃"
   }[leagueSlug] || "";
   const splits = stats.splits.map((split) => ({
     title: compZh(split.displayName || "賽季數據"),
