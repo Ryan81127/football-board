@@ -12,6 +12,7 @@ const LEAGUES = [
   { slug: "uefa.champions", name: "歐冠" },
   { slug: "uefa.europa", name: "歐霸" },
   { slug: "uefa.europa.conf", name: "歐協聯" },
+  { slug: "ksa.1", name: "沙特聯" },
   { slug: "afc.champions", name: "亞冠" },
   { slug: "afc.cup", name: "亞冠二級" },
   { slug: "usa.1", name: "美職聯" },
@@ -56,6 +57,7 @@ const STATUS_ZH = {
 };
 
 const TEAM_ZH = {
+  21965: "利雅得體育", 2276: "吉達聯合",
   2528: "凱拉特", 8089: "克拉約瓦大學",
   21432: "金邊皇冠", 131373: "江原FC",
   18004: "東北聯", 18894: "旁遮普FC",
