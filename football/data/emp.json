@@ -1,0 +1,251 @@
+{
+ "source": "天皇盃賽程快照：日本足協公布的 16 強與準々決賽賽程（ゲキサカ轉載）、J 聯賽官網 16 強賽後摘要；ESPN 沒有收錄",
+ "fetched": "2026-12-23 16:40 台北",
+ "season": "第 106 回天皇盃（2026）",
+ "partial": true,
+ "note": "盃賽單場淘汰：90 分平手打 30 分延長，再平手 PK。16 強比分含延長，PK 晉級寫在場次說明。準決賽 12/27、決賽 2027/1/1，對手確定後再補。町田是上屆（2025）冠軍；冠軍拿 2027/28 亞冠二級資格。",
+ "teams": {
+  "MCZ": {
+   "en": "FC Machida Zelvia",
+   "zh": "町田澤維亞",
+   "venue": "町田GIONスタジアム",
+   "logo": ""
+  },
+  "KSR": {
+   "en": "Kashiwa Reysol",
+   "zh": "柏太陽神",
+   "venue": "三協フロンテア柏スタジアム",
+   "logo": ""
+  },
+  "SSP": {
+   "en": "Shimizu S-Pulse",
+   "zh": "清水心跳",
+   "venue": "IAIスタジアム日本平",
+   "logo": ""
+  },
+  "KAS": {
+   "en": "Kashima Antlers",
+   "zh": "鹿島鹿角",
+   "venue": "メルカリスタジアム",
+   "logo": ""
+  },
+  "YFC": {
+   "en": "Yokohama FC",
+   "zh": "橫濱FC",
+   "venue": "ニッパツ三ツ沢球技場",
+   "logo": ""
+  },
+  "YFM": {
+   "en": "Yokohama F. Marinos",
+   "zh": "橫濱水手",
+   "venue": "日産スタジアム",
+   "logo": ""
+  },
+  "SFH": {
+   "en": "Sanfrecce Hiroshima",
+   "zh": "廣島三箭",
+   "venue": "エディオンピースウイング広島",
+   "logo": ""
+  },
+  "GOS": {
+   "en": "Gamba Osaka",
+   "zh": "大阪飛腳",
+   "venue": "パナソニック スタジアム 吹田",
+   "logo": ""
+  },
+  "TVD": {
+   "en": "Tokyo Verdy",
+   "zh": "東京綠茵",
+   "venue": "味の素スタジアム",
+   "logo": ""
+  },
+  "FAO": {
+   "en": "Fagiano Okayama",
+   "zh": "岡山綠雉",
+   "venue": "JFE晴れの国スタジアム",
+   "logo": ""
+  },
+  "KAW": {
+   "en": "Kawasaki Frontale",
+   "zh": "川崎前鋒",
+   "venue": "Uvanceとどろきスタジアム",
+   "logo": ""
+  },
+  "KYO": {
+   "en": "Kyoto Sanga",
+   "zh": "京都不死鳥",
+   "venue": "サンガスタジアム by KYOCERA",
+   "logo": ""
+  },
+  "VKB": {
+   "en": "Vissel Kobe",
+   "zh": "神戶勝利船",
+   "venue": "ノエビアスタジアム神戸",
+   "logo": ""
+  },
+  "CRZ": {
+   "en": "Cerezo Osaka",
+   "zh": "大阪櫻花",
+   "venue": "ヨドコウ桜スタジアム",
+   "logo": ""
+  },
+  "URW": {
+   "en": "Urawa Red Diamonds",
+   "zh": "浦和紅鑽",
+   "venue": "埼玉スタジアム2002",
+   "logo": ""
+  },
+  "FCT": {
+   "en": "FC Tokyo",
+   "zh": "FC東京",
+   "venue": "味の素スタジアム",
+   "logo": ""
+  }
+ },
+ "games": [
+  {
+   "id": "emp261209GOSURW",
+   "week": 0,
+   "date": "2026-12-09T09:00Z",
+   "home": "GOS",
+   "away": "URW",
+   "hs": 2,
+   "as": 1,
+   "venue": "パナソニック スタジアム 吹田",
+   "stage": "第 4 輪（16 強），延長 114 分山下諒也絕殺",
+   "events": []
+  },
+  {
+   "id": "emp261209MCZTVD",
+   "week": 0,
+   "date": "2026-12-09T09:30Z",
+   "home": "MCZ",
+   "away": "TVD",
+   "hs": 3,
+   "as": 2,
+   "venue": "町田GIONスタジアム",
+   "stage": "第 4 輪（16 強），白崎凌兵、松尾佑介、昌子源進球",
+   "events": []
+  },
+  {
+   "id": "emp261209VKBSSP",
+   "week": 0,
+   "date": "2026-12-09T10:00Z",
+   "home": "VKB",
+   "away": "SSP",
+   "hs": 1,
+   "as": 1,
+   "venue": "ノエビアスタジアム神戸",
+   "stage": "第 4 輪（16 強），PK 2-3 清水晉級",
+   "events": []
+  },
+  {
+   "id": "emp261209KASCRZ",
+   "week": 0,
+   "date": "2026-12-09T10:00Z",
+   "home": "KAS",
+   "away": "CRZ",
+   "hs": 2,
+   "as": 0,
+   "venue": "メルカリスタジアム",
+   "stage": "第 4 輪（16 強）",
+   "events": []
+  },
+  {
+   "id": "emp261209YFCFCT",
+   "week": 0,
+   "date": "2026-12-09T10:00Z",
+   "home": "YFC",
+   "away": "FCT",
+   "hs": 2,
+   "as": 2,
+   "venue": "ニッパツ三ツ沢球技場",
+   "stage": "第 4 輪（16 強），延長 2-2，PK 4-3 橫濱FC晉級",
+   "events": []
+  },
+  {
+   "id": "emp261209KAWYFM",
+   "week": 0,
+   "date": "2026-12-09T10:00Z",
+   "home": "KAW",
+   "away": "YFM",
+   "hs": 0,
+   "as": 4,
+   "venue": "Uvanceとどろきスタジアム",
+   "stage": "第 4 輪（16 強）",
+   "events": []
+  },
+  {
+   "id": "emp261209KSRFAO",
+   "week": 0,
+   "date": "2026-12-09T10:00Z",
+   "home": "KSR",
+   "away": "FAO",
+   "hs": 3,
+   "as": 0,
+   "venue": "三協フロンテア柏スタジアム",
+   "stage": "第 4 輪（16 強），山內日向汰進球",
+   "events": []
+  },
+  {
+   "id": "emp261209KYOSFH",
+   "week": 0,
+   "date": "2026-12-09T10:00Z",
+   "home": "KYO",
+   "away": "SFH",
+   "hs": 1,
+   "as": 2,
+   "venue": "サンガスタジアム by KYOCERA",
+   "stage": "第 4 輪（16 強）",
+   "events": []
+  },
+  {
+   "id": "emp261223MCZKSR",
+   "week": 0,
+   "date": "2026-12-23T09:30Z",
+   "home": "MCZ",
+   "away": "KSR",
+   "hs": null,
+   "as": null,
+   "venue": "町田GIONスタジアム",
+   "stage": "準々決賽（90 分平手打 30 分延長，再平手 PK）",
+   "events": []
+  },
+  {
+   "id": "emp261223SFHGOS",
+   "week": 0,
+   "date": "2026-12-23T09:30Z",
+   "home": "SFH",
+   "away": "GOS",
+   "hs": null,
+   "as": null,
+   "venue": "エディオンピースウイング広島",
+   "stage": "準々決賽（90 分平手打 30 分延長，再平手 PK）",
+   "events": []
+  },
+  {
+   "id": "emp261223SSPKAS",
+   "week": 0,
+   "date": "2026-12-23T10:00Z",
+   "home": "SSP",
+   "away": "KAS",
+   "hs": null,
+   "as": null,
+   "venue": "メルカリスタジアム",
+   "stage": "準々決賽（90 分平手打 30 分延長，再平手 PK）",
+   "events": []
+  },
+  {
+   "id": "emp261223YFCYFM",
+   "week": 0,
+   "date": "2026-12-23T10:00Z",
+   "home": "YFC",
+   "away": "YFM",
+   "hs": null,
+   "as": null,
+   "venue": "ニッパツ三ツ沢球技場",
+   "stage": "準々決賽（90 分平手打 30 分延長，再平手 PK）",
+   "events": []
+  }
+ ]
+}

@@ -17,6 +17,7 @@ const LEAGUES = [
   { slug: "afc.cup", name: "亞冠二級" },
   { slug: "usa.1", name: "美職聯" },
   { slug: "jpn.1", name: "日職聯" },
+  { slug: "jpn.emperor", name: "天皇盃" },
   { slug: "fifa.world", name: "世界盃" },
   { slug: "uefa.nations", name: "歐國聯" },
   { slug: "fifa.friendly", name: "國際友誼賽" },
