@@ -1,6 +1,6 @@
 {
  "source": "印尼超官方賽程（Borneo FC 官網、Medcom、JawaPos 交叉確認；ESPN 沒有收錄）",
- "fetched": "2026-12-08 13:30 台北",
+ "fetched": "2026-12-28 19:50 台北",
  "season": "2026/27 BRI Super League",
  "partial": true,
  "note": "ESPN 沒有收錄印尼超，只放已查證的場次；積分榜與近況不完整，顯示資料不足。 12/8 PSM 望加錫 vs 佩斯克諫義里：賽前兩隊同為 11 分（佩斯克第 13、PSM 第 14，11/30 積分），PSM 只比降級區多 2 分；PSM 上一場 1-1 和峇里聯，佩斯克上一場 4-2 獲勝。",
@@ -39,6 +39,12 @@
    "en": "Persik Kediri",
    "zh": "佩斯克諫義里",
    "venue": "",
+   "logo": ""
+  },
+  "MAD": {
+   "en": "Madura United FC",
+   "zh": "馬都拉聯",
+   "venue": "Stadion Gelora Ratu Pamelingan",
    "logo": ""
   }
  },
@@ -88,6 +94,19 @@
    "venue": "Stadion Gelora BJ Habibie, Parepare",
    "stage": "第 13 輪",
    "events": []
+  },
+  {
+   "id": "idn261228BORMAD",
+   "week": 17,
+   "date": "2026-12-28T12:00Z",
+   "home": "BOR",
+   "away": "MAD",
+   "hs": null,
+   "as": null,
+   "venue": "Stadion Segiri, Samarinda",
+   "stage": "第 17 輪",
+   "events": [],
+   "note": "第 17 輪壓軸、2026 年最後一場印超。賽前婆羅洲第 8（15 場 7 勝 2 和 6 負、23 分、淨勝 +4，少賽一場），上一場 4-0 大勝 Arema；馬都拉聯第 6（16 場 7 勝 4 和 5 負、25 分、淨勝 +5），兩隊只差 2 分，爭前六。Indosiar 轉播。"
   }
  ]
 }
